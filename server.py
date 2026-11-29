@@ -16,7 +16,7 @@ cfg={'host':'127.0.0.1','port':8766,'open_browser':True}; cp=R/'config.json'
 if cp.exists(): cfg.update(json.loads(cp.read_text()))
 HOST=str(cfg['host']); PORT=int(cfg['port']); URL=f'http://{HOST}:{PORT}'
 FRAMEWORK_VERSION = re.search(r'\bv(\d+\.\d+\.\d+)', (R/'VERSION.txt').read_text(encoding='utf-8')).group(1)
-IDE_ADAPTERS = {'kiro', 'vscode-copilot', 'vscode-codex', 'both', 'all', 'vscode-both'}
+IDE_ADAPTERS = {'kiro', 'vscode-copilot', 'vscode-codex', 'vscode-claude', 'both', 'all', 'vscode-both'}
 WORKSPACE_LOCK = threading.RLock()
 INTENT_ATTACHMENT_TYPES = {'.pdf', '.docx', '.pptx', '.xlsx', '.txt', '.md', '.csv'}
 INTENT_ATTACHMENT_LIMIT = 10 * 1024 * 1024
@@ -145,6 +145,29 @@ def vscode(q):
     (q/'.vscode'/'settings.json').write_text(json.dumps({'chat.agent.enabled':True},indent=2)+'\n',encoding='utf-8')
     (q/'VSCODE-COPILOT-START.md').write_text('# Start in VS Code + GitHub Copilot\n\n1. Open this project folder in VS Code (not the framework root).\n2. Install and sign in to GitHub Copilot Chat, and select Agent mode.\n3. Use `/ai-dlc-start` if the prompt is available, or ask Copilot to read `.github/copilot-instructions.md` and `ai-dlc/lifecycle/lifecycle-state.json`.\n4. Ask Copilot to work on the current applicable stage using the appropriate `.github/agents/*.agent.md` and `.github/skills/*/SKILL.md` definitions.\n5. For human gates, stop at `in-review` and use the Control Tower. Resume only after approval and rereading state.\n\n**Prototype boundary:** Copilot reads and writes local files; this adapter does not implement autonomous multi-agent execution, secure server-side tool invocation, or automatic stage orchestration. Copilot agent/skill support depends on the installed extension version.\n',encoding='utf-8')
 
+def project_assistant_skills(skills, instructions):
+    for d in sorted((R/'framework/agents').iterdir()):
+        if d.is_dir() and (d/'AGENT.md').exists():
+            target=skills/('agent-'+d.name);target.mkdir(parents=True,exist_ok=True)
+            content=(d/'AGENT.md').read_text(encoding='utf-8')
+            (target/'SKILL.md').write_text('---\nname: agent-'+d.name+'\ndescription: AI-DLC '+d.name.replace('-',' ')+' specialist contract for governed lifecycle work\n---\n\n'+content+'\n\nRespect '+instructions+' and the Control Tower approval rules.\n',encoding='utf-8')
+    for d in sorted((R/'framework/skills').iterdir()):
+        if d.is_dir() and (d/'SKILL.md').exists():
+            target=skills/d.name;target.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(d/'SKILL.md',target/'SKILL.md')
+
+def project_framework_guidance(q):
+    guide = q / 'ai-dlc/framework-guidance'
+    paths = []
+    for folder in ('core', 'governance', 'identity', 'orchestration'):
+        for source in sorted((R / 'framework' / folder).glob('*.md')):
+            target = guide / folder / source.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+            paths.append(target)
+    return paths
+
+
 def codex(q):
     """VS Code + Codex adapter: AGENTS.md and reusable Codex skills, no autonomous gate bypass."""
     skills=q/'.agents'/'skills'
@@ -164,23 +187,8 @@ def codex(q):
           '- Apply the workflow profile; all 24 reference stages are not automatically mandatory.',
           '- Do not expose credentials or run unapproved destructive operations.',
           '', '## Reference material']
-    guide=q/'ai-dlc'/'framework-guidance'
-    for folder in ('core','governance','identity','orchestration'):
-        source=R/'framework'/folder
-        if source.exists():
-            for f in sorted(source.glob('*.md')):
-                dst=guide/folder/f.name; dst.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copy2(f,dst)
-                core.append('- `'+str(dst.relative_to(q)).replace('\\','/')+'`')
-    for d in sorted((R/'framework/agents').iterdir()):
-        if d.is_dir() and (d/'AGENT.md').exists():
-            target=skills/('agent-'+d.name);target.mkdir(parents=True,exist_ok=True)
-            content=(d/'AGENT.md').read_text(encoding='utf-8')
-            (target/'SKILL.md').write_text('---\nname: agent-'+d.name+'\ndescription: AI-DLC '+d.name.replace('-',' ')+' specialist contract for governed lifecycle work\n---\n\n'+content+'\n\nRespect AGENTS.md and the Control Tower approval rules.\n',encoding='utf-8')
-    for d in sorted((R/'framework/skills').iterdir()):
-        if d.is_dir() and (d/'SKILL.md').exists():
-            target=skills/d.name;target.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(d/'SKILL.md',target/'SKILL.md')
+    core.extend(f'- `{path.relative_to(q).as_posix()}`' for path in project_framework_guidance(q))
+    project_assistant_skills(skills, 'AGENTS.md')
     existing=q/'AGENTS.md'
     if existing.exists():
         core=['# AI-DLC — Codex adapter\n\n'+ '\n'.join(core[2:])+'\n\n## Copilot coexistence\nCopilot-specific instructions remain in `.github/copilot-instructions.md`.\n']
@@ -196,10 +204,20 @@ def codex(q):
 **Scope:** This adapter provides repository instructions, skills, and lifecycle artifacts. It does not automatically connect Codex to the Control Tower API or run the full 24-stage lifecycle autonomously. Codex access and extension availability depend on your account and environment.
 """,encoding='utf-8')
 
+def claude(q):
+    """Project Claude Code instructions and skills into the workspace."""
+    adapter = R / 'framework/adapters/vscode-claude'
+    shutil.copy2(adapter / 'CLAUDE.md', q / 'CLAUDE.md')
+    shutil.copy2(adapter / 'README.md', q / 'VSCODE-CLAUDE-START.md')
+    project_framework_guidance(q)
+    project_assistant_skills(q / '.claude/skills', 'CLAUDE.md')
+
+
 def project_adapter(q,ide):
     if ide=='kiro':kiro(q)
     elif ide=='vscode-copilot':vscode(q)
     elif ide=='vscode-codex':codex(q)
+    elif ide=='vscode-claude':claude(q)
     elif ide=='both':kiro(q);vscode(q)
     elif ide=='all':kiro(q);vscode(q);codex(q)
     elif ide=='vscode-both':vscode(q);codex(q)
@@ -406,6 +424,8 @@ def import_workspace(location, owner):
                (False, False, True): 'vscode-codex', (True, True, False): 'both',
                (False, True, True): 'vscode-both', (True, True, True): 'all'}.get(
                    (has_kiro, has_copilot, has_codex), 'vscode-codex' if has_codex else 'kiro')
+        if (q / 'VSCODE-CLAUDE-START.md').is_file():
+            ide = 'vscode-claude'
     state = {key: snapshot[key] for key in ('name', 'description', 'workflow', 'frameworkVersion', 'currentStage') if key in snapshot}
     state.update(projectId=pid, workspacePath=str(q), externalWorkspace=True, importedHistory=True,
                  mode='imported-history', ide=ide,

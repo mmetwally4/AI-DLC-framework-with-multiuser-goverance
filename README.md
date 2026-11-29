@@ -108,3 +108,13 @@ python ai_dlc.py init ./my-codex-project --ide vscode-codex
 ```
 
 Open the generated project in VS Code with the official Codex extension. Read `VSCODE-CODEX-START.md`. The adapter creates `AGENTS.md`, `.agents/skills/`, and `ai-dlc/framework-guidance/`. For both VS Code assistants choose `vscode-both`; for Kiro plus both assistants choose `all`. The adapter does not implement automated Codex-to-Control-Tower synchronization.
+
+## VS Code + Claude adapter
+
+Choose **VS Code + Claude** when creating a project in Control Tower, or run:
+
+```bash
+python ai_dlc.py init ./my-claude-project --ide vscode-claude
+```
+
+Open the generated folder in VS Code with Anthropic's Claude Code extension. Follow `VSCODE-CLAUDE-START.md`. The adapter supplies `CLAUDE.md`, project skills under `.claude/skills/`, and shared AI-DLC policy guidance. Human approvals go through Control Tower.

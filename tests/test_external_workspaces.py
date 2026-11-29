@@ -71,6 +71,35 @@ class ExternalWorkspaceTest(unittest.TestCase):
         self.assertTrue(intent.is_file())
         self.assertEqual(self.api('projects')[1], [])
 
+    def test_claude_adapter_creation_import_and_refresh(self):
+        status, project = self.api('projects', {
+            'name': 'Claude Example', 'ide': 'vscode-claude',
+            'location': str(self.external),
+        })
+        self.assertEqual(status, 201, project)
+        self.assertEqual(project['ide'], 'vscode-claude')
+        workspace = self.external / 'claude-example'
+        instructions = workspace / 'CLAUDE.md'
+        self.assertIn('Control Tower owns human approvals', instructions.read_text(encoding='utf-8'))
+        skill = workspace / '.claude/skills/agent-requirements-agent/SKILL.md'
+        self.assertIn('Respect CLAUDE.md', skill.read_text(encoding='utf-8'))
+        self.assertTrue((workspace / '.claude/skills/business-process-modeling/SKILL.md').is_file())
+
+        self.assertEqual(self.api('projects/claude-example', method='DELETE')[0], 200)
+        lifecycle = workspace / 'ai-dlc/lifecycle/lifecycle-state.json'
+        snapshot = json.loads(lifecycle.read_text(encoding='utf-8'))
+        del snapshot['ide']
+        lifecycle.write_text(json.dumps(snapshot), encoding='utf-8')
+        status, imported = self.api('projects/import', {'location': str(workspace)})
+        self.assertEqual(status, 201, imported)
+        self.assertEqual(imported['ide'], 'vscode-claude')
+
+        skill.unlink()
+        status, update = self.api('projects/update-framework', {'project': 'claude-example'})
+        self.assertEqual(status, 200, update)
+        self.assertTrue(skill.is_file())
+        self.assertEqual(json.loads(lifecycle.read_text(encoding='utf-8')), snapshot)
+
     def test_import_refresh_and_re_review(self):
         workspace = self.external / 'legacy'
         lifecycle = workspace / 'ai-dlc/lifecycle/lifecycle-state.json'
