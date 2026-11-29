@@ -1,0 +1,19 @@
+{
+  "id": "bug-fix",
+  "description": "Bug Fix",
+  "stages": [
+    "technical-reverse-engineering",
+    "requirements",
+    "delivery-planning",
+    "code",
+    "unit-component-test",
+    "code-review",
+    "build-artifact",
+    "sast-code-quality",
+    "dependency-vulnerabilities",
+    "integration-contract-test",
+    "consolidated-quality-gate",
+    "release-production-deployment"
+  ],
+  "policy": "Stages may be conditionally skipped only with recorded rationale and profile/policy permission; mandatory human gates remain authoritative."
+}

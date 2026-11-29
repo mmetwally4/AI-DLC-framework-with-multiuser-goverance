@@ -1,0 +1,10 @@
+id: OPS-HANDOFF-001
+name: Post-Deployment Validation and Operations Handoff
+version: 1.0
+rules:
+  deploymentHealthRequired: true
+  criticalTechnicalChecksRequired: true
+  rollbackPolicyAppliesOnConfiguredTrigger: true
+  successfulValidationRequiredForHandoff: true
+failure:
+  progression: BLOCKED

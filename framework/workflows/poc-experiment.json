@@ -1,0 +1,16 @@
+{
+  "id": "poc-experiment",
+  "description": "Poc Experiment",
+  "stages": [
+    "business-intent",
+    "requirements",
+    "architecture-hld",
+    "delivery-planning",
+    "code",
+    "unit-component-test",
+    "code-review",
+    "build-artifact",
+    "consolidated-quality-gate"
+  ],
+  "policy": "Stages may be conditionally skipped only with recorded rationale and profile/policy permission; mandatory human gates remain authoritative."
+}

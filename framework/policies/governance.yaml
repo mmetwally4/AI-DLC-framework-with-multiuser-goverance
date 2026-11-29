@@ -1,0 +1,5 @@
+principle: "Agents perform work; deterministic controls verify measurable conditions; humans make designated decisions; the AI-DLC orchestrator governs progression."
+human_approval_cannot_be_self_asserted: true
+deterministic_failure_cannot_be_overridden_by_agent: true
+bounded_remediation_required: true
+evidence_required_for_transition: true

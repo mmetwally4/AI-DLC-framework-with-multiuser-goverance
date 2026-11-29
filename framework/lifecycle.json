@@ -1,0 +1,173 @@
+{
+  "version": "0.3.0",
+  "stages": [
+    {
+      "id": "business-intent",
+      "name": "Business Intent",
+      "phase": "Understand",
+      "agent": "Product / Business Intent Agent",
+      "order": 1
+    },
+    {
+      "id": "business-reverse-engineering",
+      "name": "Business Reverse Engineering",
+      "phase": "Understand",
+      "agent": "Business Discovery Agent",
+      "order": 2
+    },
+    {
+      "id": "technical-reverse-engineering",
+      "name": "Technical Reverse Engineering",
+      "phase": "Understand",
+      "agent": "Architecture Discovery Agent",
+      "order": 3
+    },
+    {
+      "id": "retro-documentation",
+      "name": "Retro-documentation",
+      "phase": "Understand",
+      "agent": "Documentation Agent",
+      "order": 4
+    },
+    {
+      "id": "requirements",
+      "name": "Requirements",
+      "phase": "Specify & Design",
+      "agent": "Requirements Agent",
+      "order": 5
+    },
+    {
+      "id": "architecture-hld",
+      "name": "Architecture / HLD",
+      "phase": "Specify & Design",
+      "agent": "Architecture Agent",
+      "order": 6
+    },
+    {
+      "id": "detailed-design",
+      "name": "Detailed Design",
+      "phase": "Specify & Design",
+      "agent": "Design Agent",
+      "order": 7
+    },
+    {
+      "id": "delivery-planning",
+      "name": "Delivery Planning",
+      "phase": "Specify & Design",
+      "agent": "Planning Agent",
+      "order": 8
+    },
+    {
+      "id": "code",
+      "name": "Code",
+      "phase": "Build",
+      "agent": "Developer Agent",
+      "order": 9
+    },
+    {
+      "id": "unit-component-test",
+      "name": "Unit / Component Test",
+      "phase": "Build",
+      "agent": "Developer-Test Agent",
+      "order": 10
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "phase": "Build",
+      "agent": "Review Agent",
+      "order": 11
+    },
+    {
+      "id": "build-artifact",
+      "name": "Build & Artifact",
+      "phase": "Verify & Deliver",
+      "agent": "Build / Release Agent",
+      "order": 12
+    },
+    {
+      "id": "sast-code-quality",
+      "name": "SAST & Code Quality",
+      "phase": "Verify & Deliver",
+      "agent": "Security Quality Agent",
+      "order": 13
+    },
+    {
+      "id": "dependency-vulnerabilities",
+      "name": "Dependency Vulnerabilities",
+      "phase": "Verify & Deliver",
+      "agent": "Dependency Security Agent",
+      "order": 14
+    },
+    {
+      "id": "iac-cloud-security",
+      "name": "IaC / Cloud Security",
+      "phase": "Verify & Deliver",
+      "agent": "Cloud Security Agent",
+      "order": 15
+    },
+    {
+      "id": "artifact-container-scan",
+      "name": "Artifact / Container Scan",
+      "phase": "Verify & Deliver",
+      "agent": "Artifact Security Agent",
+      "order": 16
+    },
+    {
+      "id": "cloud-governance",
+      "name": "Cloud Governance",
+      "phase": "Verify & Deliver",
+      "agent": "Platform Governance Agent",
+      "order": 17
+    },
+    {
+      "id": "cost-resource-validation",
+      "name": "Cost & Resource Validation",
+      "phase": "Verify & Deliver",
+      "agent": "FinOps Agent",
+      "order": 18
+    },
+    {
+      "id": "deploy-test",
+      "name": "Deploy Test Environment",
+      "phase": "Verify & Deliver",
+      "agent": "Deployment Agent",
+      "order": 19
+    },
+    {
+      "id": "integration-contract-test",
+      "name": "Integration / Contract Test",
+      "phase": "Verify & Deliver",
+      "agent": "Test Agent",
+      "order": 20
+    },
+    {
+      "id": "performance-test",
+      "name": "Performance Test",
+      "phase": "Verify & Deliver",
+      "agent": "Performance Agent",
+      "order": 21
+    },
+    {
+      "id": "dast-pentest",
+      "name": "DAST / Pentest",
+      "phase": "Verify & Deliver",
+      "agent": "Security Remediation Agent",
+      "order": 22
+    },
+    {
+      "id": "consolidated-quality-gate",
+      "name": "Consolidated Quality Gate",
+      "phase": "Verify & Deliver",
+      "agent": "Quality Governance Agent",
+      "order": 23
+    },
+    {
+      "id": "production-deploy",
+      "name": "Release / Production Deployment",
+      "phase": "Verify & Deliver",
+      "agent": "Release Agent",
+      "order": 24
+    }
+  ]
+}

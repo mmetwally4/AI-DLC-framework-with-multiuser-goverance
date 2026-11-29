@@ -1,0 +1,9 @@
+id: DEL-DEPLOY-001
+name: Deployment Policy
+version: 1.0
+rules:
+  qualityGatePassRequired: true
+  approvalsCompleteRequired: true
+  rollbackPlanRequired: true
+failure:
+  progression: BLOCKED

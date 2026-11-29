@@ -1,0 +1,9 @@
+id: GOV-EXC-001
+name: Exception and Waiver Policy
+version: 1.0
+rules:
+  exceptionCannotSilentlyModifyBasePolicy: true
+  expiredExceptionIsInvalid: true
+  authorizedApprovalRequired: true
+failure:
+  progression: BLOCKED

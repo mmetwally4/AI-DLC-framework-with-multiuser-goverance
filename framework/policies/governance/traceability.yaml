@@ -1,0 +1,7 @@
+id: GOV-TRACE-001
+name: Traceability Policy
+version: 1.0
+rules:
+  mandatoryBrokenLinkBlocksApplicableGate: true
+failure:
+  progression: BLOCKED

@@ -1,0 +1,10 @@
+id: QLT-GATE-001
+name: Consolidated Quality Gate
+version: 1.0
+rules:
+  missingMandatoryEvidenceBlocks: true
+  failedMandatoryEvidenceBlocks: true
+  staleMandatoryEvidenceBlocks: true
+  missingMandatoryApprovalBlocks: true
+failure:
+  progression: BLOCKED

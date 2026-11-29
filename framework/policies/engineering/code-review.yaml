@@ -1,0 +1,9 @@
+id: ENG-REVIEW-001
+name: Code Review Policy
+version: 1.0
+rules:
+  independentReviewRequired: true
+  authorSelfApprovalPermitted: false
+  blockingFindingsMustBeResolved: true
+failure:
+  progression: BLOCKED

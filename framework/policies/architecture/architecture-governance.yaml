@@ -1,0 +1,9 @@
+id: ARCH-GOV-001
+name: Architecture Governance
+version: 1.0
+rules:
+  architectureSignificantDecisionUsesADR: true
+  approvedADRsRemainGoverningUntilSuperseded: true
+  unresolvedMaterialDecisionBlocksProgression: true
+failure:
+  progression: BLOCKED

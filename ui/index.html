@@ -1,0 +1,1013 @@
+<!doctype html><html data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI-DLC Control Tower</title><link rel="icon" type="image/x-icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="512x512" href="/favicon.png"><style>
+:root{--bg:#f5f7fb;--p:#fff;--p2:#f0f3f9;--t:#172033;--m:#667085;--l:#dbe1ea;--a:#365cf5;--g:#138a5b;--w:#b66a00;--r:#c33b45;--na:#8992a5}html[data-theme=dark]{--bg:#0d1220;--p:#171e31;--p2:#202940;--t:#f1f4fa;--m:#a9b3ca;--l:#34405e;--a:#7392ff;--g:#52cf98;--w:#ffb457;--r:#ff7780;--na:#7f8aa3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px Segoe UI,Arial}.hidden{display:none!important}.login{min-height:100vh;display:grid;place-items:center}.loginbox{width:min(460px,92vw);background:var(--p);border:1px solid var(--l);border-radius:16px;padding:28px}.top{height:62px;background:var(--p);border-bottom:1px solid var(--l);display:flex;align-items:center;padding:0 18px;position:sticky;top:0;z-index:5}.hamb{font-size:22px;border:0;background:none;color:var(--t);cursor:pointer;margin-right:14px}.brand{font-weight:750;font-size:18px}.sp{flex:1}.theme,.btn,select,input,textarea{border:1px solid var(--l);background:var(--p2);color:var(--t);border-radius:8px;padding:8px 11px}.btn{cursor:pointer}.primary{background:var(--a);color:#fff}.danger{background:var(--r);color:#fff}.side{position:fixed;top:62px;bottom:0;width:260px;background:var(--p);border-right:1px solid var(--l);padding:14px;overflow:auto}.nav{width:100%;padding:11px;border:0;background:none;color:var(--m);text-align:left;border-radius:8px;cursor:pointer}.nav:hover,.nav.active{background:var(--p2);color:var(--t)}.badge{float:right;background:var(--r);color:#fff;padding:2px 7px;border-radius:12px}main{margin-left:260px;padding:24px}.page{display:none}.page.active{display:block}h1{margin:0 0 5px}.sub,.small{color:var(--m)}.sub{margin-bottom:18px}.panel,.metric,.modalbox{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:16px;margin-bottom:15px}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.metric b{display:block;font-size:20px;margin-top:5px}.flow{display:flex;flex-wrap:wrap;gap:8px}.stage{width:180px;min-height:100px;background:var(--p2);border:1px solid var(--l);border-radius:9px;padding:10px}.done{border-left:4px solid var(--g)}.review{border-left:4px solid var(--w)}.na{opacity:.65;border-left:4px solid var(--na)}.activeStage{outline:2px solid var(--a)}.status,.chip{display:inline-block;margin-top:7px;padding:3px 7px;background:var(--p);border-radius:12px;font-size:11px}.chip{border:1px solid var(--l);margin:2px}table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--l);text-align:left}th{color:var(--m);font-size:12px}.pending{color:var(--w);font-weight:700}.approved{color:var(--g);font-weight:700}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:11px}.card{background:var(--p2);border:1px solid var(--l);border-radius:10px;padding:13px}.diagram,pre{font:13px/1.55 Consolas,monospace;white-space:pre-wrap;overflow:auto;background:var(--p2);border:1px solid var(--l);border-radius:9px;padding:14px}.call{border-left:4px solid var(--a);background:var(--p2);padding:11px;margin:10px 0}.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:20}.modalbox{width:min(760px,94vw);max-height:88vh;overflow:auto}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--m);margin-bottom:5px}.field input,.field select,.field textarea{width:100%}.userbtn{border:1px solid var(--l);background:var(--p2);color:var(--t);border-radius:9px;padding:8px 11px;cursor:pointer}.locked{opacity:.5}.ok{color:var(--g)}.warn{color:var(--w)}@media(max-width:1000px){.metrics{grid-template-columns:repeat(2,1fr)}}
+.stage-documents-button{display:block;margin-top:8px}.stage-document{margin:12px 0;border:1px solid var(--l);border-radius:9px;padding:12px}.stage-document summary{cursor:pointer;overflow-wrap:anywhere}.markdown-body{line-height:1.6;overflow-wrap:anywhere}.markdown-table{overflow-x:auto}.markdown-body pre{white-space:pre;overflow:auto}
+.diagram-preview{display:block;max-width:100%;height:auto;margin:8px 0;background:#fff}
+#modalbox.document-viewer{resize:both;min-width:min(360px,94vw);min-height:180px;max-width:96vw;max-height:94vh;margin-bottom:0}
+#modalbox.document-viewer.maximized{width:96vw!important;height:94vh!important;resize:none}
+.document-viewer-controls{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;gap:8px;background:var(--p);padding-bottom:8px}
+</style></head><body>
+<div id="login" class="login"><div class="loginbox"><h1>AI-DLC Control Tower</h1><div class="sub"><span data-runtime-version></span> Governed Multi-User AI-DLC</div><div class="call"><b>Local Identity Simulation</b><br>This sign-in is for framework demonstration only. It is not production authentication.</div><div class="field"><label>Simulated user</label><select id="loginUser"></select></div><button class="btn primary" style="width:100%" onclick="signin()">Sign in</button></div></div>
+<div id="app" class="hidden"><header class="top"><button class="hamb" onclick="document.getElementById('side').classList.toggle('hidden')">☰</button><div class="brand">AI-DLC Control Tower <span class="small" data-runtime-version></span></div><div class="sp"></div><button class="theme" onclick="theme()">◐ Light / Dark</button><button id="who" class="userbtn" onclick="switchUser()"></button></header>
+<aside id="side" class="side"><button class="nav active" onclick="go('overview',this)">⌂ Overview</button><button class="nav" onclick="go('start',this)">▶ Start Here</button><button class="nav" onclick="go('lifecycle',this)">⇢ Lifecycle</button><button class="nav" onclick="go('approvals',this)">✓ Human Approvals <span id="badge" class="badge">0</span></button><button class="nav" onclick="go('decisions',this)">◇ ADRs / PDRs</button><button class="nav" onclick="go('activity',this);loadActivity()">◎ Traceability</button><button class="nav" onclick="go('audit',this)">≡ Audit Log</button><button class="nav" onclick="go('access',this)">♙ Users & Access</button><button class="nav" onclick="go('settings',this)">⚙ Project Settings</button><button class="nav" onclick="go('registry',this)">◫ Agents & Skills</button><button class="nav" onclick="go('policies',this)">▣ Policies & Guardrails</button><button class="nav" onclick="go('help',this)">? Help & Framework Guide</button></aside>
+<main>
+<section id="overview" class="page active"><h1>Project Control Tower</h1><div class="sub">Lifecycle progress, applicability, agent work and authorized human decisions.</div><div class="panel toolbar">Project <select id="project" onchange="selectProject()"></select><button class="btn primary" onclick="newp()">New Project</button><button class="btn" onclick="showImportProject()">Import Project</button><button class="btn" onclick="refreshAll()">↻ Refresh State</button><span id="mode" class="small"></span></div><div class="metrics"><div class="metric"><span class="small">Current stage</span><b id="ms">—</b></div><div class="metric"><span class="small">Completed</span><b id="mc">—</b></div><div class="metric"><span class="small">Applicable</span><b id="map">—</b></div><div class="metric"><span class="small">N/A</span><b id="mna">—</b></div><div class="metric"><span class="small">Pending approvals</span><b id="ma">—</b></div><div class="metric"><span class="small">Framework</span><b id="mv">—</b></div></div><div class="panel"><h2>Next Action</h2><div id="action"></div></div></section>
+<section id="start" class="page"><div class="call"><b>Runtime check:</b> <span id="runtimeInfo"></span> <button class="btn" onclick="checkRuntime()">Verify running server</button></div><h1>Start Here</h1><div class="sub">The framework should supply the lifecycle intelligence — not a giant prompt.</div><div class="panel"><h2>1. Open the project folder in your selected IDE (Kiro or VS Code + Copilot / Codex)</h2><div class="diagram">projects/
+└── &lt;project-id&gt;/       ← OPEN THIS PROJECT ROOT
+    ├── AGENTS.md             (Codex / shared guidance)
+    ├── .agents/              (Codex skills, when selected)
+    ├── .github/              (Copilot, when selected)
+    ├── .kiro/                (Kiro, when selected)
+    └── ai-dlc/               (governed lifecycle)</div></div><div class="panel"><h2>2. Start AI-DLC</h2><div class="diagram" id="starterPrompt">AI-DLC. You are working in an AI-DLC governed project. Detect the selected IDE adapter: VS Code + OpenAI Codex, VS Code + GitHub Copilot, Kiro, or a combined configuration.
+
+Before starting any implementation, read the approved ai-dlc/product/product-intent.md and verify its Business Intent approval in ai-dlc/lifecycle/approvals/. If the intent is not approved, stop and ask the Product Owner to complete approval in Control Tower.
+
+Read AGENTS.md (for Codex), .github/copilot-instructions.md (for Copilot), or .kiro instructions (for Kiro) as available, plus relevant agent/skill definitions and ai-dlc/lifecycle/lifecycle-state.json and lifecycle-plan.json.
+
+Determine the applicable workflow, current stage, prerequisites, deliverables, and governance. Ask for missing information before editing. Do not self-approve or skip required gates.
+
+For Requirements, create a reviewable functional specification in ai-dlc/specifications/functional/functional-specification.md. Mark the Requirements stage in-review and stop for Product Owner approval in Control Tower. Do not mark it completed yourself.
+
+For each meaningful stage action, write an honest JSON activity record under ai-dlc/evidence/agent-activity/ with timestamp, agent, stage, inputs, outputs, and actual evidence. Do not claim this is a verified Codex chat transcript.
+
+After a human decision, reread lifecycle state. Start by summarizing the project and asking only for the information needed for the current stage.</div><button class="btn primary" onclick="navigator.clipboard.writeText(document.getElementById('starterPrompt').textContent)">Copy start prompt</button></div><div class="panel"><h2>3. Human gate behavior</h2><p>When an agent marks a stage <b>IN REVIEW</b>, it must stop. Human approval is authoritative only through Control Tower. After approval, return to your selected IDE and use:</p><div class="diagram">Continue according to the current AI-DLC state.</div></div><div class="panel"><h2>4. Business vs solution boundary</h2><div class="diagram">Business Intent                         Architecture / Design
+remote access required      ───────►   runtime/topology
+data persists across devices ──────►   persistence technology
+login required              ───────►   identity mechanism
+sensitive/private data      ───────►   authorization design
+
+PDR = product/business decision     ADR = architecture implementation decision</div></div></section>
+<section id="lifecycle" class="page"><h1>Lifecycle</h1><div class="sub">24 capabilities; each initiative executes only the applicable governed path.</div><div class="call"><b>Required ≠ N/A ≠ Waived.</b> N/A means the capability does not apply. Waived means it normally applies but an authorized exception permits skipping it.</div><div id="flow" class="flow"></div></section>
+<section id="activity" class="page"><h1>Traceability</h1><div class="sub">Local agent-authored evidence and authoritative Control Tower approvals. This is not a live VS Code or Codex session log.</div><div class="panel"><button class="btn" onclick="loadActivity()">↻ Refresh</button><details class="stage-document"><summary>Manual usage backfill</summary><p>Use only if you already have measured usage for a run.</p><button class="btn" onclick="showTokenUsageForm()">Backfill usage</button></details><div id="stageTokenUsage"></div><div id="activityRows" class="cards" style="margin-top:12px"></div></div></section>
+<section id="approvals" class="page"><h1>Human Approvals</h1><div class="panel"><h2>Business Intent</h2><p id="intentSubmissionStatus" aria-live="polite"></p><button id="submitIntentButton" class="btn primary" onclick="submitIntent()" hidden>Submit Business Intent</button></div><div class="sub">Review artifacts and make decisions with project-scoped authority.</div><div class="panel"><div class="toolbar">
+<label for="approvalProject">Project</label><select id="approvalProject" onchange="renderApprovals()"></select>
+<label for="approvalStatus">Status</label><select id="approvalStatus" onchange="renderApprovals()"></select>
+</div><table><thead><tr><th>Project</th><th>Request</th><th>Stage agent</th><th>Required role</th><th>Decided by</th><th>Status</th><th>Action</th></tr></thead><tbody id="ar"></tbody></table></div></section>
+<section id="decisions" class="page"><h1>ADRs / PDRs</h1><div class="sub">Product decisions and architecture decisions remain distinct and governed.</div><div class="panel"><div class="toolbar">
+<label for="decisionProject">Project</label><select id="decisionProject" onchange="renderDecisions()"></select>
+<label for="decisionStatus">Status</label><select id="decisionStatus" onchange="renderDecisions()"></select>
+<label for="decisionType">Type</label><select id="decisionType" onchange="renderDecisions()"><option value="">All types</option><option>ADR</option><option>PDR</option></select><button class="btn primary" onclick="showDecisionUpload()">Add Decision</button>
+</div><table><thead><tr><th>Project</th><th>Type</th><th>ID</th><th>Title</th><th>Owner</th><th>Status</th></tr></thead><tbody id="dr"></tbody></table></div></section>
+<section id="audit" class="page"><h1>Audit Log</h1><div class="sub">Local POC audit trail of project, access and governance actions.</div><div class="panel"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Project</th><th>Detail</th></tr></thead><tbody id="auditRows"></tbody></table></div></section>
+<section id="access" class="page"><h1>Users & Access</h1><div class="sub">Editable simulated identities. Project roles are scoped per project.</div><div class="call">Authentication → Project Membership → Authorization → Governance Policy</div><div class="panel"><button class="btn primary" onclick="addUser()">+ Add Test User</button><table><thead><tr><th>User</th><th>Global roles</th><th>Project memberships</th><th>Enabled</th><th>Action</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
+<section id="settings" class="page"><h1>Project Settings</h1><div class="sub">Membership, roles, reset and deletion for the selected project.</div><div id="projectSettings"></div></section>
+<section id="registry" class="page"><h1>Agents & Skills</h1><div class="sub">Framework-owned execution contracts projected into the selected IDE.</div><h2>Agents</h2><div id="regCards" class="cards"></div><h2>Skills</h2><div id="skillCards" class="cards"></div></section>
+<section id="policies" class="page">
+<h1>Policies &amp; Guardrails</h1>
+<div class="cards">
+    <div class="card"><h2>Project configuration</h2>
+        <p>Set CI/CD connectors, targets, and credential references in Project Settings. Use UI/UX Design Context there for branding and design sources.</p>
+        <button class="btn" onclick="go('settings')">Open Project Settings</button></div>
+    <div class="card"><h2>Business and architecture</h2>
+        <p>Capture project scope and constraints in Business Intent and Requirements. Record material business decisions as PDRs and architecture decisions as ADRs.</p>
+        <button class="btn" onclick="go('decisions')">Open ADRs / PDRs</button></div>
+    <div class="card"><h2>Local test retries</h2>
+        <p>Unit and integration test retries use a framework-wide limit of three repairs or two consecutive identical failures. A Project Administrator can request a rerun when testing is blocked.</p>
+        <button class="btn" onclick="viewFrameworkPolicy('RETRY-GUIDANCE')">Read Retry Policy</button></div>
+</div>
+<div class="panel"><h2>Enterprise Foundations</h2>
+<p>Publish versioned standards here. Project administrators pin applicable versions in Project Settings.</p>
+<div class="toolbar"><button class="btn" onclick="showEnterpriseCatalog()">View Standards</button>
+<button class="btn" onclick="go('settings')">Open Project Settings</button></div></div>
+<div class="panel"><h2>Framework policy library</h2>
+<p>Read the framework source files here. Maintainers edit them in the framework repository. Runtime controls are implemented separately in server code. Use Enterprise Foundations for additional versioned standards.</p>
+<div class="toolbar"><label for="policyCategory">Category</label>
+<select id="policyCategory" onchange="renderFrameworkPolicies()"><option value="">All categories</option></select></div>
+<table><thead><tr><th>Policy</th><th>Category</th><th>Source file</th><th>Action</th></tr></thead><tbody id="frameworkPolicies"></tbody></table>
+</div>
+</section>
+<section id="help" class="page"><h1>Help & Framework Guide</h1><div class="sub"><span data-runtime-version></span> Governed Multi-User AI-DLC</div><div class="panel"><h2>Architecture</h2><div class="diagram">ENTERPRISE CONTROL PLANE\n        │\nAI-DLC ORCHESTRATOR\n ├─ Lifecycle Engine\n ├─ Workflow Selector\n ├─ Policy / Gate Engine\n └─ Approval Governance\n        │\n   ┌────┴─────┐\nControl Tower  IDE / Agents\nHuman decisions Agent work\n   └────┬─────┘\n Project artifacts / evidence / state</div></div><div class="panel"><h2>Lifecycle applicability</h2><p>The 24 stages are a capability model, not a fixed waterfall. Workflow profiles provide defaults and the Orchestrator refines them from context. A greenfield project may mark reverse-engineering and retro-documentation N/A; a new system replacing a manual process may still require Business Reverse Engineering.</p></div><div class="panel"><h2>Identity model</h2><p><b>Authentication</b> identifies the person. <b>Membership</b> controls which projects are visible. <b>Authorization</b> controls actions inside a project. <b>Governance policy</b> decides whether an authorized action can progress lifecycle state.</p><p>Production target: Enterprise IdP / GitHub users and teams → identity mapping → project membership → AI-DLC roles. GitHub repository admin does not automatically mean Security or Release Approver.</p></div><div class="panel"><h2>Approval model</h2><div class="diagram">Agent → artifact ready → IN REVIEW → Control Tower\n      → authorized human decision → APR-xxx.json\n      → Orchestrator gate re-evaluation → lifecycle transition\n      → IDE re-reads state and continues</div></div><div class="panel"><h2>Implementation skills</h2>
+<p>At Code, use the approved Detailed Design to select skills for each component. The Engineering Agent applies the shared implementation contract and the relevant specialized guidance.</p>
+<ul>
+<li><b>Backend API Implementation</b> covers REST, GraphQL, and BFF endpoints. Use the section for the approved contract.</li>
+<li><b>Event-Driven Implementation</b> covers producers, consumers, and delivery behavior.</li>
+<li><b>Mobile Implementation</b> covers mobile clients and device verification.</li>
+<li><b>Web Implementation</b> covers browser clients, responsive behavior, and accessibility checks.</li>
+<li><b>Desktop Implementation</b> covers OS integration, local persistence, and packaging verification.</li>
+</ul>
+<p>Find the skills under Agents &amp; Skills. For an existing workspace, use <b>Project Settings ? Update Framework Files</b> to project them into its selected IDE. The Overview shows the workspace's installed version.</p></div><div class="panel"><h2>Demo example</h2><p>Use the included <code>examples/fraud-case-management/DEMO.md</code> for a small professional banking-fraud scenario using synthetic data only.</p></div></section>
+</main></div><div id="modal" class="modal hidden"><div id="modalbox" class="modalbox"></div></div>
+<script src="/markdown.js"></script>
+<script>
+let U=null,US=null,PS=[],LC=null,AP=[],DECISIONS=[],REG=null,PROFILES=null,PID=''; const $=x=>document.getElementById(x); const esc=s=>(s??'').toString().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function api(path,opt={}){opt.headers={...(opt.headers||{}),'Content-Type':'application/json',...(U?{'X-AIDLC-User':U.id}:{})};let r=await fetch(path,opt);let j=await r.json();if(!r.ok)throw Error(j.error||r.statusText);return j}
+async function boot(){checkRuntime();US=await api('/api/users');$('loginUser').innerHTML=US.users.filter(x=>x.enabled).map(x=>`<option value="${x.id}">${esc(x.name)} — ${esc((x.globalRoles||[]).join(', ')||'project user')}</option>`).join('')}
+async function signin(){U=US.users.find(x=>x.id==$('loginUser').value);$('login').classList.add('hidden');$('app').classList.remove('hidden');$('who').textContent=U.name+' ▾';await refreshAll()}
+function switchUser(){$('app').classList.add('hidden');$('login').classList.remove('hidden');U=null;DECISIONS=[];
+    for(const id of ['approvalProject','approvalStatus','decisionProject','decisionStatus','decisionType']) $(id).value='';
+    boot()}
+function theme(){document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'}
+function go(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');if(id==='settings')renderSettings();if(id==='policies')loadFrameworkPolicies()}
+function stageName(id){let x=(LC?.stages||[]).find(s=>s.id===id);return x?x.name:id}
+async function refreshAll(){[LC,REG,PROFILES,US]=await Promise.all([api('/api/lifecycle'),api('/api/registry'),api('/api/profiles'),api('/api/users')]);PS=await api('/api/projects');if(!PID||!PS.some(x=>x.projectId===PID))PID=PS[0]?.projectId||'';$('project').innerHTML=PS.length?PS.map(x=>`<option value="${x.projectId}" ${x.projectId===PID?'selected':''}>${esc(x.name)}</option>`).join(''):'<option>No accessible projects</option>';[AP]=await Promise.all([api('/api/approvals')]);render();}
+function selectProject(){PID=$('project').value;render()}
+function render(){let p=PS.find(x=>x.projectId===PID);$('badge').textContent=AP.filter(a=>a.status==='pending').length;if(!p){$('ms').textContent=$('mc').textContent=$('map').textContent=$('mna').textContent=$('ma').textContent='—';$('mv').textContent='?';$('action').innerHTML='Create a project to begin.';renderFlow(null);renderApprovals();renderUsers();renderRegistry();renderDecisions();loadAudit();return}let vals=Object.values(p.stages||{}),done=vals.filter(x=>x.status==='completed').length,na=vals.filter(x=>x.status==='not-applicable').length,wa=vals.filter(x=>x.status==='waived').length,app=24-na;let cur=p.stages[p.currentStage]?.status||'not-started';$('ms').textContent=stageName(p.currentStage)+' · '+cur;$('mc').textContent=done;$('map').textContent=app;$('mna').textContent=na;$('ma').textContent=AP.filter(a=>a.project===PID&&a.status==='pending').length;$('mv').textContent=p.frameworkVersion||'Unknown';$('mode').textContent=(p.workflow||'')+' · '+(p.mode||'');if(p.importedHistory)$('action').textContent='Imported history. Open Project Settings to begin re-review.';else if(renderConnectorAction(p)){}else if(renderAutomatedAction(p,cur)){}else if(cur==='in-review')$('action').innerHTML=`<b class="warn">HUMAN GATE — IN REVIEW</b><p>${esc(stageName(p.currentStage))} is ready for an authorized human decision.</p><button class="btn primary" onclick="openCurrentApprovals()">Review approval</button>`;else if(cur==='completed')$('action').innerHTML=`<b class="ok">Stage completed</b><p>Refresh or continue in your selected IDE according to the governed state.</p>`;else $('action').innerHTML=`<b>${esc(stageName(p.currentStage))}</b><p>Open <code>${esc(p.workspacePath || `projects/${PID}`)}</code> in ${p.ide==='vscode-copilot'?'VS Code + Copilot':p.ide==='vscode-codex'?'VS Code + Codex':p.ide==='vscode-both'?'VS Code + Copilot or Codex':p.ide==='all'?'VS Code or Kiro':p.ide==='both'?'VS Code or Kiro':'Kiro'} and continue according to AI-DLC.</p>`;renderFlow(p);renderApprovals();renderUsers();renderRegistry();loadDecisions();loadAudit();renderSettings();if($('activity').classList.contains('active'))loadActivity()}
+function renderAutomatedAction(project, status) {
+    const stage = project.currentStage;
+    if (project.importReviewStages?.[stage]) return false;
+    if (stage === 'code') {
+        $('action').innerHTML = `<b>Code · Working feature verification</b>
+            <p>${status === 'in-review'
+                ? 'Run the local smoke test and confirm the result matches the approved design.'
+                : esc(project.stages.code.reason || 'Complete implementation and submit the local smoke-test handoff for developer review.')}</p>
+            <p>Workspace <code>${esc(project.workspacePath || 'projects/' + project.projectId)}</code></p>
+            ${status === 'in-review' ? '<button class="btn primary" onclick="openCurrentApprovals()">Review working feature</button>' : ''}`;
+        return true;
+    }
+    if (!['unit-component-test', 'integration-contract-test'].includes(stage)) return false;
+    const run = project.testRuns?.[stage];
+    $('action').innerHTML = `<b>${esc(stageName(stage))} ? Attempt ${esc(run?.attempt || 1)}</b>
+        <p>${esc(project.stages[stage].reason || 'Run the planned tests in the IDE and record the result.')}</p>
+        ${status === 'blocked' ? '<button class="btn" onclick="requestTestRerun()">Request Test Rerun</button>' : ''}`;
+    return true;
+}
+
+async function requestTestRerun() {
+    try {
+        await api('/api/tests/rerun', {method:'POST', body:JSON.stringify({project:PID})});
+        await refreshAll();
+    } catch (error) { alert(error.message); }
+}
+
+function renderFlow(p){$('flow').innerHTML=(LC?.stages||[]).map(s=>{let v=p?.stages?.[s.id]||{status:'not-started'},st=v.status||'not-started',cl=st==='completed'?'done':st==='in-review'?'review':st==='not-applicable'?'na':'';if(p?.currentStage===s.id)cl+=' activeStage';return `<div class="stage ${cl}"><b>${s.order}. ${esc(s.name)}</b><div class="small">${esc(s.agent)}</div><span class="status">${esc(st)}</span>${v.reason?`<div class="small" title="${esc(v.reason)}">${esc(v.reason.slice(0,55))}…</div>`:''}${p?`<button class="btn stage-documents-button" onclick="viewStageDocuments('${s.id}')">Documents</button>`:''}</div>`}).join('')}
+function stageAgentLabel(item) {
+    if (item.recordedAgent) return 'Agent from activity: ' + item.recordedAgent;
+    if (item.assignedAgent) return 'Assigned agent: ' + item.assignedAgent;
+    return 'Stage agent unavailable';
+}
+
+function projectName(id) {
+    return PS.find(project => project.projectId === id)?.name || id;
+}
+
+function setFilterOptions(id, options, fallback) {
+    const select = $(id);
+    const previous = select.value;
+    const signature = JSON.stringify(options);
+    if (select.dataset.options === signature) return;
+    select.innerHTML = '';
+    for (const [value, label] of options) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = label;
+        select.append(option);
+    }
+    select.dataset.options = signature;
+    select.value = options.some(([value]) => value === previous) ? previous : fallback;
+}
+
+const approvalStatusLabels = {
+    pending:'Pending review', approved:'Approved', 'changes-requested':'Changes requested',
+    rejected:'Rejected', 'imported-history':'Imported history', superseded:'Superseded'
+};
+
+function statusLabel(status) {
+    return approvalStatusLabels[status] || status.replace(/[-_]/g, ' ').replace(/^./, first => first.toUpperCase());
+}
+
+function recordFilter(prefix, statuses) {
+    const projectLabel = PID ? 'Current project: ' + projectName(PID) : 'Current project';
+    setFilterOptions(prefix + 'Project', [
+        ['', projectLabel], ['*', 'All projects'], ...PS.map(project => [project.projectId, project.name])
+    ], '');
+    setFilterOptions(prefix + 'Status', [
+        ['', 'All statuses'], ...statuses.map(status => [status, statusLabel(status)])
+    ], '');
+    const scope = $(prefix + 'Project').value;
+    const status = $(prefix + 'Status').value;
+    return record => (scope === '*' || record.project === (scope || PID)) &&
+        (!status || record.status === status);
+}
+
+function openCurrentApprovals() {
+    $('approvalProject').value = '';
+    $('approvalStatus').value = 'pending';
+    renderApprovals();
+    go('approvals');
+}
+
+function renderApprovals() {
+    const supported = [...new Set([...Object.keys(approvalStatusLabels), ...AP.map(item => item.status).filter(Boolean)])];
+    const matches = recordFilter('approval', supported);
+    const rows = AP.map((item, index) => ({item,index})).filter(({item}) => matches(item));
+    const submit = $('submitIntentButton');
+    const project = PS.find(item => item.projectId === PID);
+    const restriction = project ? project.intentSubmissionBlock : 'Select a project in Overview.';
+    submit.disabled = submit.hidden = Boolean(restriction);
+    submit.textContent = 'Submit intent for ' + projectName(PID);
+    $('intentSubmissionStatus').textContent = restriction || 'Submit the Business Intent draft for review.';
+    $('ar').innerHTML = rows.length ? rows.map(({item, index}) => `<tr>
+        <td>${esc(projectName(item.project))}</td>
+        <td><b>${esc(item.requestTitle)}</b><div class="small">${esc(item.requestId || item.id)}</div></td>
+        <td>${esc(stageAgentLabel(item))}</td>
+        <td>${esc(item.requiredRoleLabel || item.requiredRole || 'Unrecorded')}</td>
+        <td>${esc(item.approverName || (item.status === 'pending' ? 'Awaiting decision' : 'Unrecorded'))}</td>
+        <td class="${item.status === 'pending' ? 'pending' : ''}">${esc(statusLabel(item.status || 'unknown'))}</td>
+        <td>${item.status === 'pending' ? `<button class="btn" onclick="review(AP[${index}])">Review</button>` : ''}</td>
+    </tr>`).join('') : '<tr><td colspan="7">No approvals match these filters.</td></tr>';
+}
+let REVIEW_FINGERPRINT="";
+function tokenSummary(usage) {
+    if (!usage) return 'Token usage unavailable';
+    return [
+        ['totalTokens', 'total'], ['inputTokens', 'input'], ['outputTokens', 'output']
+    ].filter(([key]) => Number.isSafeInteger(usage[key]))
+        .map(([key, label]) => usage[key].toLocaleString() + ' ' + label)
+        .join(' ? ') + (usage.source ? ' (' + usage.source + ')' : '');
+}
+
+function activityCard(item) {
+    const date = esc(item.timestamp || item.recordedAt || item.requestedAt || '');
+    if (item.kind === 'approval') {
+        return `<div class="card"><b>${esc(item.requestTitle)}</b>
+            <div class="small">${esc(item.requestId || item.id)} ? ${esc(item.status)} ? ${date}</div>
+            <p>${esc(stageAgentLabel(item))}<br>
+            Decided by ${esc(item.approverName || (item.status === 'pending' ? 'Awaiting decision' : 'Unrecorded'))}</p>
+            ${item.comment ? `<p>${esc(item.comment)}</p>` : ''}</div>`;
+    }
+    return `<div class="card"><b>${esc(item.agent || 'Agent unrecorded')}</b>
+        <div class="small">${esc(stageName(item.stage) || 'Stage unrecorded')} ? ${esc(item.status || 'Status unrecorded')} ? ${date}</div>
+        <p>${esc(item.summary || '')}${item.recordedByName ? ' ? ' + esc(item.recordedByName) : ''}</p><p>${esc(tokenSummary(item.tokenUsage))}</p>
+        <div class="small">${esc(item.runId || item.source)}</div></div>`;
+}
+
+function renderStageTokenUsage(rows) {
+    const usage = new Map();
+    for (const row of rows) {
+        if (row.kind !== 'agent' || !row.stage) continue;
+        const stage = usage.get(row.stage) || {total: 0, counted: 0, runs: 0};
+        stage.runs++;
+        if (Number.isSafeInteger(row.tokenUsage?.totalTokens)) {
+            stage.total += row.tokenUsage.totalTokens;
+            stage.counted++;
+        }
+        usage.set(row.stage, stage);
+    }
+    const stages = [...usage].map(([id, value]) => `<tr><td>${esc(stageName(id))}</td>
+        <td>${value.counted ? value.total.toLocaleString() : 'Unavailable'}</td>
+        <td>${value.counted} of ${value.runs}</td></tr>`);
+    $('stageTokenUsage').innerHTML = '<h2>Token usage by stage</h2>' + (stages.length
+        ? '<table><thead><tr><th>Stage</th><th>Recorded tokens</th><th>Runs with totals</th></tr></thead><tbody>' + stages.join('') + '</tbody></table>'
+        : '<p>No agent runs recorded yet. Usage appears here when an IDE agent reports measured counts.</p>');
+}
+
+function showTokenUsageForm() {
+    const project = PS.find(item => item.projectId === PID);
+    if (!project || project.importedHistory) {
+        alert('Select an active project first.');
+        return;
+    }
+    const stages = (LC?.stages || []).map(stage => `<option value="${esc(stage.id)}" ${stage.id === project.currentStage ? 'selected' : ''}>${esc(stage.name)}</option>`).join('');
+    modal(`<h2>Record Token Usage</h2>
+        <p>Enter a measured count for a run that has no usage record.</p>
+        <form id="tokenUsageForm">
+            <div class="field"><label for="usageStage">Stage</label><select id="usageStage">${stages}</select></div>
+            <div class="field"><label for="usageAgent">Agent</label><input id="usageAgent" maxlength="120" required></div>
+            <div class="field"><label for="usageSource">Source of the measured count</label><input id="usageSource" maxlength="120" required></div>
+            <div class="field"><label for="usageTotal">Total tokens</label><input id="usageTotal" type="number" min="0" step="1" max="1000000000000" required></div>
+            <div class="row"><button class="btn primary" type="submit">Save Usage</button>
+            <button class="btn" type="button" onclick="closeModal()">Cancel</button></div>
+        </form>`);
+    $('tokenUsageForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = event.submitter;
+        button.disabled = true;
+        try {
+            await api('/api/activity/token-usage', {method: 'POST', body: JSON.stringify({
+                project: project.projectId, stage: $('usageStage').value, agent: $('usageAgent').value,
+                source: $('usageSource').value, totalTokens: $('usageTotal').valueAsNumber
+            })});
+            closeModal();
+            await loadActivity();
+        } catch (error) { alert(error.message); }
+        finally { button.disabled = false; }
+    });
+}
+
+async function loadActivity() {
+    const project = PID;
+    if (!project) {
+        $('stageTokenUsage').textContent = ''; $('activityRows').textContent = 'Select a project.';
+        return;
+    }
+    try {
+        const rows = await api(`/api/activity?project=${encodeURIComponent(project)}`);
+        if (project !== PID) return;
+        renderStageTokenUsage(rows);
+        $('activityRows').innerHTML = rows.length ? rows.map(activityCard).join('') : '<p>No activity records yet.</p>';
+    } catch (error) {
+        if (project === PID) { $('stageTokenUsage').textContent = ''; $('activityRows').textContent = error.message; }
+    }
+}
+function diagramURL(project, file) {
+    return '/api/design-diagram?' + new URLSearchParams({project, file:file.path, sha256:file.sha256});
+}
+
+function diagramImage(project, file, alt) {
+    return `<img class="diagram-preview" data-diagram-url="${esc(diagramURL(project, file))}"
+        alt="${esc(alt).replace(/"/g, '&quot;')}">`;
+}
+
+async function loadDiagramPreview(image, actor) {
+    try {
+        const response = await fetch(image.dataset.diagramUrl, {headers:{'X-AIDLC-User':actor}});
+        if (!response.ok) throw Error('Diagram preview unavailable. Reopen the review if it changed.');
+        if (!image.isConnected) return;
+        const url = URL.createObjectURL(await response.blob());
+        if (!image.isConnected) { URL.revokeObjectURL(url); return; }
+        for (const event of ['load', 'error']) image.addEventListener(event, () => URL.revokeObjectURL(url), {once:true});
+        image.src = url;
+    } catch (error) {
+        image.replaceWith(document.createTextNode(error.message));
+    }
+}
+
+function documentPreviews(files, project) {
+    if (!files.length) return '<p>No documents available for this stage.</p>';
+    const images = new Map(files.filter(file => file.image).map(file => [file.path, file]));
+    return files.map((file, index) => {
+        const approval = file.matchesRecordedApproval === undefined ? '' :
+            (file.matchesRecordedApproval ? ' ? Matches recorded approval' : ' ? No matching recorded approval');
+        const revision = file.reviewVersion
+            ? ' ? Review version ' + file.reviewVersion + (file.reviewChange === 'uncompared' ? '' : ' ? ' + file.reviewChange)
+            : '';
+        if (file.image) return `<details class="stage-document"><summary>${esc(file.path)}${approval}${esc(revision)}</summary>${diagramImage(project,file,file.path)}</details>`;
+        if (file.attachment) {
+            const filename = file.path.split('/').pop();
+            const url = file.diagram ? diagramURL(project, file) : `/api/intent/attachment?project=${encodeURIComponent(project)}&file=${encodeURIComponent(filename)}`;
+            return `<div class="stage-document"><b>${esc(filename)}</b>${approval}${esc(revision)}
+                <button class="btn stage-documents-button" data-url="${esc(url).replace(/"/g, '&quot;')}" data-filename="${esc(filename).replace(/"/g, '&quot;')}" onclick="downloadIntentAttachment(this)">Download</button></div>`;
+        }
+        const preview = /\.md$/i.test(file.path)
+            ? markdownPreview(file.content, (alt, target) => {
+                const scope = 'https://project.invalid/';
+                try {
+                    const relative = new URL(target, scope + file.path);
+                    if (!relative.href.startsWith(scope) || relative.search || relative.hash || /^(?:[a-z]+:|[\\/])/i.test(target)) return '';
+                    const image = images.get(decodeURIComponent(relative.pathname.slice(1)));
+                    return image ? diagramImage(project, image, alt) : '';
+                } catch { return ''; }
+            })
+            : '<pre>' + esc(file.content) + '</pre>';
+        return `<details class="stage-document" ${index === 0 ? 'open' : ''}>
+            <summary>${esc(file.path)}${approval}${esc(revision)}</summary>
+            ${file.truncated ? '<p class="warn">Preview limited to the first 50,000 characters.</p>' : ''}
+            <div class="markdown-body">${preview}</div>
+            <details><summary>Markdown or source text</summary><pre>${esc(file.content)}</pre></details>
+        </details>`;
+    }).join('');
+}
+async function downloadIntentAttachment(button) {
+    try {
+        const response = await fetch(button.dataset.url, {headers: {'X-AIDLC-User': U.id}});
+        if (!response.ok) throw Error((await response.json()).error);
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = button.dataset.filename;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) { alert(error.message); }
+}
+function stageRevisionAction(project, stage) {
+    if (!project || project.importedHistory || Object.keys(project.importReviewStages || {}).length) return '';
+    const requiredRole = {requirements:'product-owner',code:'developer'}[stage];
+    const actor = US?.users?.find(item => item.id === U?.id);
+    const roles = [...(actor?.globalRoles || []), ...(actor?.memberships?.[project.projectId] || [])];
+    if (!requiredRole || !['platform-admin','project-admin',requiredRole].some(role => roles.includes(role))) return '';
+    const status = project.stages[stage]?.status;
+    if (project.reopenedStage?.stage === stage && status === 'in-progress') {
+        return `<button class="btn" onclick="submitStageRevision('${stage}')">Submit Revision for Review</button>`;
+    }
+    if (!project.reopenedStage && status === 'completed') {
+        return `<button class="btn" onclick="showStageReopen('${stage}')">Reopen for Review</button>`;
+    }
+    return '';
+}
+
+function showStageReopen(stage) {
+    const project = PID;
+    modal(`<h2>Reopen ${esc(stageName(stage))}</h2><p>${esc(projectName(project))}</p>
+        <p>The current stage will pause while this revision is reviewed. After approval, the project returns to that stage. Assess any downstream changes separately.</p>
+        <form id="reopenStageForm">
+            <div class="field"><label for="stageRevisionReason">Reason for reopening</label>
+            <textarea id="stageRevisionReason" required maxlength="3000"></textarea></div>
+            <div class="row"><button class="btn primary" type="submit">Reopen for Review</button>
+                <button class="btn" type="button" onclick="closeModal()">Cancel</button></div>
+        </form>`);
+    $('reopenStageForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = event.submitter;
+        button.disabled = true;
+        try {
+            await api('/api/projects/stage-revision', {method:'POST',body:JSON.stringify({
+                project,stage,action:'reopen',reason:$('stageRevisionReason').value
+            })});
+            closeModal();
+            await refreshAll();
+        } catch (error) { alert(error.message); }
+        finally { button.disabled = false; }
+    });
+}
+
+async function submitStageRevision(stage) {
+    try {
+        await api('/api/projects/stage-revision', {method:'POST',body:JSON.stringify({project:PID,stage,action:'submit'})});
+        closeModal();
+        await refreshAll();
+        openCurrentApprovals();
+    } catch (error) { alert(error.message); }
+}
+
+async function viewStageDocuments(stage) {
+    const project = PID;
+    try {
+        const result = await api(`/api/stage-documents?project=${encodeURIComponent(project)}&stage=${encodeURIComponent(stage)}`);
+        const current = PS.find(item => item.projectId === project);
+        modal(`<h2>${esc(stageName(stage))} documents</h2><p class="small">${esc(project)}</p>
+            ${current?.reopenedStage?.stage === stage ? '<p>Revision: ' + esc(current.reopenedStage.reason) + '</p>' : ''}
+            ${stageRevisionAction(current, stage)}
+            ${result.standardErrors?.length ? '<div class="call"><b>Enterprise evidence required</b><ul>' +
+                result.standardErrors.map(error => '<li>' + esc(error) + '</li>').join('') + '</ul></div>' : ''}
+            ${stage === 'delivery-planning' ? renderPlanningHolds(result.holds || []) : ''}
+            ${['unit-component-test', 'integration-contract-test'].includes(stage) ? renderTestEvidence(result.testRuns || [], project) : ''}
+            ${documentPreviews(result.files, project)}
+            <button class="btn" onclick="closeModal()">Close</button>`, true);
+        for (const button of $('modalbox').querySelectorAll('[data-hold-index]')) {
+            button.onclick = () => openHoldResponse(project, result.holds[Number(button.dataset.holdIndex)]);
+        }
+    } catch (error) {
+        alert(error.message);
+    }
+}
+function renderTestEvidence(runs, project) {
+    const attempts = runs.map((run, index) => `<details class="stage-document" ${index === 0 ? 'open' : ''}>
+        <summary>Attempt ${esc(run.attempt)} · ${run.exitCode === 0 ? 'Passed' : 'Failed'} · Exit code ${esc(run.exitCode)}</summary>
+        <p class="small">${run.recordedAt ? 'Recorded ' + esc(run.recordedAt) : 'Workspace result · no archived attempt'}</p>
+        ${run.command ? `<p>Command <code>${esc(run.command)}</code></p>` : ''}
+        ${run.failureSignature && run.exitCode !== 0 ? `<p>${esc(run.failureSignature)}</p>` : ''}
+        ${documentPreviews(run.files, project)}
+        </details>`);
+    return '<h3>Test evidence</h3>' + (attempts.join('') || '<p>No test results recorded for this stage yet.</p>');
+}
+
+function reviewHistory(review) {
+    const revision = review.revision;
+    if (!revision) return '';
+    const comparison = revision.previousFingerprint
+        ? (revision.previousFingerprint === review.fingerprint ? 'Same bundle as the previous review.' : 'Bundle changed since the previous review.')
+        : (review.documents.some(file => file.reviewChange !== 'uncompared')
+            ? 'File changes compared with the previous review.'
+            : 'No earlier recorded file versions to compare.');
+    const history = revision.history.map(item => `<li><b>${esc(statusLabel(item.status || 'unknown'))}</b>
+        ? ${esc(item.id)} ? ${esc(item.approverName || item.approver || 'Reviewer unrecorded')} ? ${esc(item.timestamp || '')}
+        ${item.comment ? `<p>${esc(item.comment)}</p>` : ''}</li>`).join('');
+    return `<section class="stage-document"><h3>Revision &amp; review history</h3>
+        <p>${esc(comparison)}</p><p>Current fingerprint <code>${esc(review.fingerprint)}</code></p>
+        ${revision.previousFingerprint ? `<p>Previous fingerprint <code>${esc(revision.previousFingerprint)}</code></p>` : ''}
+        ${revision.removed.length ? '<p>Removed files</p><ul>' + revision.removed.map(path => '<li>' + esc(path) + '</li>').join('') + '</ul>' : ''}
+        ${history ? '<ol>' + history + '</ol>' : '<p>No previous review decisions.</p>'}</section>`;
+}
+
+async function review(request){const {project:pid,stage:sid,requiredRole:role}=request;let a=await api(`/api/artifact?project=${encodeURIComponent(pid)}&stage=${encodeURIComponent(sid)}`);REVIEW_FINGERPRINT=a.fingerprint;let actor=US.users.find(x=>x.id===U.id),roles=[...(actor?.globalRoles||[]),...(actor?.memberships?.[pid]||[])],allowed=roles.includes('platform-admin')||roles.includes(role);modal(`<h2>${esc(request.requestTitle)}</h2><p>${esc(stageAgentLabel(request))}<br><b>Project:</b> ${esc(pid)}<br><b>Required role:</b> ${esc(role)}<br><b>Your authorization:</b> <span class="${allowed?'ok':'warn'}">${allowed?'✓ Authorized':'🔒 Not authorized'}</span></p>${reviewHistory(a)}<h3>Review documents</h3>${a.validationErrors?.length ? `<div class="call"><b>Approval requirements</b><ul>${a.validationErrors.map(error => "<li>" + esc(error) + "</li>").join("")}</ul></div>` : ""}${documentPreviews(a.documents, pid)}<div class="field">${sid === 'code' ? '<p>Run the feature locally and record what you verified against the approved design before approving.</p>' : ''}<label for="decisionComment">${sid === 'code' ? 'Smoke-test checks and observed result' : 'Decision comment'}</label><textarea id="decisionComment" rows="3"></textarea></div><div class="row"><button class="btn primary ${allowed?'':'locked'}" ${allowed&&!a.validationErrors?.length?'':'disabled'} onclick="decide('${pid}','${sid}','approve')">Approve</button><button class="btn ${allowed?'':'locked'}" ${allowed?'':'disabled'} onclick="decide('${pid}','${sid}','changes')">Request Changes</button><button class="btn danger ${allowed?'':'locked'}" ${allowed?'':'disabled'} onclick="decide('${pid}','${sid}','reject')">Reject</button><button class="btn" onclick="closeModal()">Close</button></div>`,true)}
+async function decide(pid,sid,decision){try{await api('/api/approvals/decision',{method:'POST',body:JSON.stringify({project:pid,stage:sid,decision,comment:$('decisionComment').value,fingerprint:REVIEW_FINGERPRINT})});closeModal();await refreshAll()}catch(e){alert(e.message)}}
+async function checkRuntime() {
+    try {
+        const runtime = await api('/api/runtime');
+        const version = 'v' + runtime.version;
+        document.title = 'AI-DLC Control Tower ' + version;
+        for (const label of document.querySelectorAll('[data-runtime-version]')) label.textContent = version;
+        $('runtimeInfo').textContent = version + ' ? ' + runtime.applicationFolder;
+    } catch (error) {
+        $('runtimeInfo').textContent = 'Runtime check failed: ' + error.message;
+    }
+}
+async function newp(){let opts=(PROFILES?.profiles||[]).filter(x=>x.id!=='auto').map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');modal(`<h2>Create Project · Step 1: Business Intent</h2><p class="small">The business owner can capture and submit intent here without opening an IDE. Technical work begins only after approval.</p><div class="field"><label>Project name *</label><input id="pn" oninput="showProjectDestination()" placeholder="e.g. Fraud Case Management"></div><div class="field"><label>Short description</label><input id="pd" placeholder="Brief project summary"></div>${[['problem','Business problem or opportunity'],['outcome','Desired business outcome'],['users','Target users and stakeholders'],['scope','In scope'],['exclusions','Out of scope'],['success','Success criteria / KPIs'],['constraints','Constraints and assumptions']].map(([k,l])=>`<div class="field"><label>${l}</label><textarea id="intent_${k}" rows="2" placeholder="Describe ${l.toLowerCase()}"></textarea></div>`).join('')}<div class="field"><label for="intentAttachments">Supporting documents (optional)</label><input id="intentAttachments" type="file" multiple accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.csv"><p class="small">Up to five documents, 10 MiB total.</p></div><h3>Step 2: Delivery setup (can be used after approval)</h3><div class="field"><label for="projectLocation">Parent folder (optional)</label><input id="projectLocation" oninput="showProjectDestination()" placeholder="Absolute path to an existing folder"><p class="small" id="projectDestination">Default location: framework projects folder</p></div><div class="field"><label>Workflow profile</label><select id="pw">${opts}</select></div><div class="field"><label>IDE / agent integration</label><select id="pide"><option value="vscode-codex">VS Code + OpenAI Codex</option><option value="vscode-copilot">VS Code + GitHub Copilot</option><option value="kiro">Kiro</option><option value="vscode-both">VS Code + Copilot &amp; Codex</option><option value="both">Kiro + Copilot</option><option value="all">All three</option></select></div><p class="small">The creator is assigned Product Owner and Project Administrator roles. Creating the project does not approve the intent.</p><div class="row"><button class="btn primary" onclick="createProject()">Create Draft Project</button><button class="btn" onclick="closeModal()">Cancel</button></div>`)}
+async function readIntentAttachments() {
+    const files = Array.from($('intentAttachments').files);
+    if (files.length > 5 || files.reduce((total, file) => total + file.size, 0) > 10 * 1024 * 1024) {
+        throw Error('Select up to five documents totaling at most 10 MiB.');
+    }
+    return Promise.all(files.map(file => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({name: file.name, content: reader.result.split(',', 2)[1]});
+        reader.onerror = () => reject(Error('Could not read ' + file.name));
+        reader.readAsDataURL(file);
+    })));
+}
+async function createProject(){try{let intent={};for(let k of ['problem','outcome','users','scope','exclusions','success','constraints'])intent[k]=$('intent_'+k).value;let attachments=await readIntentAttachments();let x=await api('/api/projects',{method:'POST',body:JSON.stringify({name:$('pn').value,description:$('pd').value,workflow:$('pw').value,ide:$('pide').value,owner:U.id,location:$('projectLocation').value.trim(),intent,attachments})});PID=x.projectId;closeModal();await refreshAll();go('approvals',document.querySelector('[onclick*="go(\'approvals\'"]'));alert('Draft Business Intent created. Review the generated product-intent.md, then submit it for approval from Human Approvals.')}catch(e){alert(e.message)}}
+async function submitIntent(){if(!PID)return alert('Select a project first');try{await api('/api/intent/submit',{method:'POST',body:JSON.stringify({project:PID})});await refreshAll();openCurrentApprovals();alert('Business Intent submitted. Open the Human Approvals review action to approve the exact document fingerprint.')}catch(e){alert(e.message)}}
+function renderUsers(){let admin=(U.globalRoles||[]).includes('platform-admin');$('userRows').innerHTML=(US?.users||[]).map(u=>{let mem=Object.entries(u.memberships||{}).map(([p,r])=>`${p}: ${r.join(', ')}`).join('; ');return `<tr><td>${esc(u.name)}</td><td>${esc((u.globalRoles||[]).join(', ')||'—')}</td><td>${esc(mem||'—')}</td><td>${u.enabled?'Yes':'No'}</td><td><button class="btn" onclick="editUser('${u.id}')">Edit</button>${admin&&u.id!=='platform-admin'?` <button class="btn danger" onclick="delUser('${u.id}')">Delete</button>`:''}</td></tr>`}).join('')}
+function roleChecks(selected=[]){return (US.roles||[]).map(r=>`<label class="chip"><input type="checkbox" name="role" value="${r.id}" ${selected.includes(r.id)?'checked':''}> ${esc(r.name)}</label>`).join('')}
+function editUser(id){let u=US.users.find(x=>x.id===id),admin=(U.globalRoles||[]).includes('platform-admin');if(!admin){alert('Use Platform Admin to edit simulated users.');return}let projectBlocks=PS.map(p=>`<div class="field"><label>${esc(p.name)} roles</label><div data-project="${p.projectId}" class="projectRoles">${roleChecks(u.memberships?.[p.projectId]||[])}</div></div>`).join('');modal(`<h2>Edit Test User</h2><div class="field"><label>Name</label><input id="un" value="${esc(u.name)}"></div><div class="field"><label>Global roles (normally Platform Admin / Project Creator)</label><div id="globalRoles">${roleChecks(u.globalRoles||[])}</div></div>${projectBlocks}<label><input id="uen" type="checkbox" ${u.enabled?'checked':''}> Enabled</label><div class="row" style="margin-top:15px"><button class="btn primary" onclick="saveUser('${id}')">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>`)}
+async function saveUser(id){let globals=[...$('globalRoles').querySelectorAll('input:checked')].map(x=>x.value),memberships={};document.querySelectorAll('.projectRoles').forEach(d=>{let r=[...d.querySelectorAll('input:checked')].map(x=>x.value);if(r.length)memberships[d.dataset.project]=r});await api('/api/users/'+id,{method:'PUT',body:JSON.stringify({name:$('un').value,enabled:$('uen').checked,globalRoles:globals,memberships})});closeModal();await refreshAll()}
+function addUser(){if(!(U.globalRoles||[]).includes('platform-admin')){alert('Use Platform Admin to add simulated users.');return}modal(`<h2>Add Test User</h2><div class="field"><label>Name</label><input id="newUserName" value="New Reviewer"></div><button class="btn primary" onclick="createUser()">Create</button> <button class="btn" onclick="closeModal()">Cancel</button>`)}
+async function createUser(){await api('/api/users',{method:'POST',body:JSON.stringify({name:$('newUserName').value})});closeModal();await refreshAll()}
+async function delUser(id){if(confirm('Delete this simulated user?')){await api('/api/users/'+id,{method:'DELETE'});await refreshAll()}}
+function showProjectDestination() {
+    const parent = $('projectLocation').value.trim();
+    const slug = $('pn').value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const separator = parent.includes('\\') ? '\\' : '/';
+    $('projectDestination').textContent = 'Destination: ' +
+        (parent ? parent.replace(/[\\/]+$/, '') : 'projects') + separator + (slug || '(project name)');
+}
+
+function showImportProject() {
+    modal(`<h2>Import AI-DLC Project</h2>
+        <p>Enter the absolute path of an existing AI-DLC workspace on this machine.</p>
+        <div class="field"><label for="importLocation">Workspace folder</label><input id="importLocation"></div>
+        <div class="row"><button class="btn primary" onclick="importProject()">Import</button>
+        <button class="btn" onclick="closeModal()">Cancel</button></div>`);
+}
+
+async function importProject() {
+    try {
+        const result = await api('/api/projects/import', {
+            method: 'POST', body: JSON.stringify({location: $('importLocation').value.trim()})
+        });
+        PID = result.projectId;
+        closeModal();
+        await refreshAll();
+        go('settings');
+    } catch (error) { alert(error.message); }
+}
+
+const defaultConnectorStages = ['build-artifact', 'sast-code-quality'];
+
+function connectorRequired(project, stage) {
+    return defaultConnectorStages.includes(stage) || project.stageConnectors?.[stage]?.required === true;
+}
+
+function renderConnectorAction(project) {
+    const stage = project.currentStage;
+    if (!connectorRequired(project, stage) || project.stages[stage]?.status !== 'blocked') return false;
+    $('action').innerHTML = `<b>Blocked ? ${esc(stageName(stage))}</b>
+        <p>${esc(project.stages[stage].reason)}</p>
+        <button class="btn" onclick="go('settings')">Open CI/CD Settings</button>`;
+    return true;
+}
+
+function renderConnectors(project, canManage) {
+    const cards = (LC?.stages || []).filter(item => item.order >= 12).map(({id: stage}) => {
+        const connector = project.stageConnectors?.[stage] || {};
+        return `<div class="card"><b>${esc(stageName(stage))}</b>
+            <div class="small">${connectorRequired(project, stage) ? 'Connector result required' : 'Connector optional'}</div>
+            <p>${esc(connector.provider || 'Provider required')}${connector.transport ? ' ? ' + esc(connector.transport) : ''}</p>
+            ${connector.owner ? `<p>Owner ${esc(connector.owner)}</p>` : ''}
+            ${canManage && !project.importedHistory ? `<button class="btn" onclick="editStageConnector('${stage}')">Configure</button>` : ''}
+        </div>`;
+    });
+    return '<div class="panel"><h2>CI/CD Prerequisites</h2><div class="cards">' + cards.join('') + '</div></div>';
+}
+
+function editStageConnector(stage) {
+    const project = PS.find(item => item.projectId === PID);
+    const connector = project.stageConnectors?.[stage] || {};
+    const fields = {
+        provider: 'Provider', connection: 'API base URL or MCP server identifier',
+        target: 'Target repository, project, or environment',
+        trigger: 'API operation or MCP trigger tool', result: 'API operation or MCP result tool',
+        credentialRef: 'Credential reference (for example ci:BUILD_TOKEN)', owner: 'Responsible person or team'
+    };
+    modal(`<h2>Configure ${esc(stageName(stage))}</h2>
+        <p>Use a credential reference. Do not enter a secret here.</p>
+        <form id="stageConnectorForm">
+            ${defaultConnectorStages.includes(stage) ? '<p>Connector result required by the framework.</p>' :
+                `<label><input id="connector-required" type="checkbox" ${connector.required ? 'checked' : ''}>
+                Require a verified connector result to advance this stage</label>`}
+            <div class="field"><label for="connector-transport">Transport</label>
+            <select id="connector-transport"><option value="">Select a transport</option>
+            ${['MCP', 'API'].map(mode => `<option ${connector.transport === mode ? 'selected' : ''}>${mode}</option>`).join('')}</select></div>
+            ${Object.entries(fields).map(([key, label]) => `<div class="field"><label for="connector-${key}">${label}</label>
+                <input id="connector-${key}" maxlength="250"></div>`).join('')}
+            <div class="row"><button class="btn primary" type="submit">Save</button>
+            <button class="btn" type="button" onclick="closeModal()">Cancel</button></div>
+        </form>`);
+    for (const key of Object.keys(fields)) $('connector-' + key).value = connector[key] || '';
+    $('stageConnectorForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        event.submitter.disabled = true;
+        try {
+            const keys = ['transport', ...Object.keys(fields)];
+            await api('/api/projects/stage-connector', {method:'POST', body:JSON.stringify({
+                project: project.projectId, stage,
+                connector: {
+                    ...Object.fromEntries(keys.map(key => [key, $('connector-' + key).value.trim()])),
+                    required: $('connector-required')?.checked || defaultConnectorStages.includes(stage)
+                }
+            })});
+            closeModal();
+            await refreshAll();
+        } catch (error) { alert(error.message); }
+        finally { event.submitter.disabled = false; }
+    });
+}
+
+const uiSourceTypes = {markdown:'Markdown', docx:'Word', pdf:'PDF', figma:'Figma',
+    tokens:'Design tokens', documentation:'Design-system documentation', image:'Image'};
+
+function renderDesignPalette(palette) {
+    const colors = palette.filter(color => /^#(?:[0-9A-F]{3,4}|[0-9A-F]{6}|[0-9A-F]{8})$/i.test(color.hex));
+    return '<h3>Color palette</h3>' + (colors.length ?
+        '<div class="row">' + colors.map(color => `<div class="card">
+            <div aria-hidden="true" style="background-color:${color.hex};height:36px;min-width:110px;border:1px solid var(--l);border-radius:4px"></div>
+            <code>${esc(color.hex)}</code><div class="small">${esc(color.label)}</div></div>`).join('') + '</div>'
+        : '<p>No hex colors found in the baseline or design-token JSON.</p>');
+}
+
+async function openDesignContext(pid, canManage) {
+    try {
+        const context = await api('/api/ui-design-context?project=' + encodeURIComponent(pid));
+        const sources = context.sources.map(source => `<li><b>${esc(source.title)}</b>
+            <div>${esc(uiSourceTypes[source.type])} ? ${esc(source.scope)} ? ${esc(source.reference)}</div>
+            ${source.sourceVersion ? `<div>Version ${esc(source.sourceVersion)}</div>` : ''}
+            <div>${esc(source.accessStatus)} ? ${esc(source.processingStatus)}</div>
+            ${source.fingerprint ? `<div class="small">Last successful read ${esc(source.lastSuccessfulReadAt)} · SHA-256 <code>${esc(source.fingerprint)}</code></div>` : ''}
+            ${canManage && context.enabled ? `<button type="button" class="btn" data-source="${esc(source.id).replace(/"/g, '&quot;')}" data-source-action="remove-source">Remove</button>
+                ${source.referenceKind === 'local' ? `<button type="button" class="btn" data-source="${esc(source.id).replace(/"/g, '&quot;')}" data-source-action="refresh-source">Check File</button>` : ''}` : ''}</li>`).join('');
+        modal(`<h2>UI/UX Design Context</h2><p>${esc(projectName(pid))} ? ${context.enabled ? 'Enabled' : 'Disabled'}</p>
+            ${canManage ? `<button class="btn" id="uiContextToggle">${context.enabled ? 'Disable' : 'Enable and prepare baseline'}</button>` : ''}
+            <h3>Design sources</h3>${sources ? '<ul>' + sources + '</ul>' : '<p>No design sources registered.</p>'}
+            ${canManage && context.enabled ? `<form id="uiSourceForm">
+                <div class="field"><label for="uiSourceTitle">Source title</label><input id="uiSourceTitle" required maxlength="160"></div>
+                <div class="field"><label for="uiSourceType">Format</label><select id="uiSourceType">
+                    ${Object.entries(uiSourceTypes).map(([key,label]) => `<option value="${key}">${label}</option>`).join('')}</select></div>
+                <div class="field"><label for="uiSourceScope">Scope</label><select id="uiSourceScope"><option value="project">Project</option><option value="enterprise">Enterprise reference</option></select></div>
+                <div class="field"><label for="uiSourceKind">Location type</label><select id="uiSourceKind"><option value="local">Workspace-relative file</option><option value="external">HTTPS reference</option></select></div>
+                <div class="field"><label for="uiSourceReference">File path or reference</label><input id="uiSourceReference" required maxlength="1000"></div>
+                <div class="field"><label for="uiSourceVersion">Source version (optional)</label><input id="uiSourceVersion" maxlength="120"></div>
+                <button class="btn primary" type="submit">Register Source</button>
+            </form>` : ''}
+            <h3>Baseline</h3>
+            <p>Edit <code>ai-dlc/design/ui/branding.md</code> in the workspace. Baseline-specific approval status is pending a later increment.</p>
+            ${context.tokens ? '<p>Design token JSON: ' + esc(context.tokens) + '</p>' : ''}
+            ${renderDesignPalette(context.palette || [])}
+            ${context.baseline ? `<p class="small">Baseline SHA-256 <code>${esc(context.baseline.sha256)}</code></p>${documentPreviews([context.baseline], pid)}` : '<p>No baseline file exists yet.</p>'}
+            <button class="btn" onclick="closeModal()">Close</button>`);
+        async function save(button, data) {
+            button.disabled = true;
+            try {
+                await api('/api/ui-design-context', {method:'POST',body:JSON.stringify({project:pid,...data})});
+                if (button.isConnected) await openDesignContext(pid, canManage);
+            } catch (error) { alert(error.message); }
+            finally { button.disabled = false; }
+        }
+        $('uiContextToggle')?.addEventListener('click', event => save(event.currentTarget, {action:'configure',enabled:!context.enabled}));
+        $('uiSourceForm')?.addEventListener('submit', event => {
+            event.preventDefault();
+            save(event.submitter,{action:'register',title:$('uiSourceTitle').value,type:$('uiSourceType').value,
+                scope:$('uiSourceScope').value,referenceKind:$('uiSourceKind').value,
+                reference:$('uiSourceReference').value,sourceVersion:$('uiSourceVersion').value});
+        });
+        for (const button of $('modalbox').querySelectorAll('[data-source]')) {
+            button.addEventListener('click', () => save(button,{action:button.dataset.sourceAction,sourceId:button.dataset.source}));
+        }
+    } catch (error) { alert(error.message); }
+}
+
+function renderSettings() {
+    const project = PS.find(item => item.projectId === PID);
+    if (!project) {
+        $('projectSettings').innerHTML = '<div class="panel">No selected project.</div>';
+        return;
+    }
+    const members = (US?.users || []).filter(user => user.memberships?.[PID]);
+    const roles = [...(U?.globalRoles || []), ...(U?.memberships?.[PID] || [])];
+    const canManage = roles.includes('project-admin') || roles.includes('platform-admin') ||
+        members.some(user => user.id === U?.id && user.memberships[PID].includes('project-admin'));
+    $('projectSettings').innerHTML = `<div class="panel"><h2>${esc(project.name)}</h2>
+        <p><b>Workflow</b> ${esc(project.workflow)}<br><b>IDE</b> ${esc(project.ide || 'kiro')}
+        <br><b>Workspace</b> <code>${esc(project.workspacePath || 'projects/' + PID)}</code>
+        <br><b>Framework version</b> ${esc(project.frameworkVersion || 'Unknown')}</p>
+        <h3>Members & Roles</h3>
+        ${members.map(user => '<div>' + esc(user.name) + ' ? ' +
+            user.memberships[PID].map(role => '<span class="chip">' + esc(role) + '</span>').join('') + '</div>').join('') || 'No members'}</div>
+        ${(project.importedHistory || project.importedLifecycle) && !project.importResumedAt ? `<div class="panel"><h2>Imported history</h2>
+            <p>Carry forward eligible approvals and open reviews for any exceptions. Existing documents are used for those reviews.</p>
+            ${canManage ? '<button class="btn" onclick="reviewImportedProject()">Resume Imported Project</button>' : ''}</div>` : ''}
+        ${Object.keys(project.importReviewStages || {}).length ? `<div class="panel"><h2>Imported approvals needing review</h2>
+            <ul>${Object.entries(project.importReviewStages).map(([stage, reason]) => '<li>' + esc(stageName(stage)) + ' · ' + esc(reason) + '</li>').join('')}</ul></div>` : ''}
+        <div class="panel"><h2>UI/UX Design Context</h2>
+            <button id="openDesignContext" class="btn">Open Design Context</button></div>
+        <div class="panel"><h2>Applicable Enterprise Standards</h2>
+            ${Object.values(project.enterpriseStandards || {}).map(item => `<p><b>${esc(item.id)}@${esc(item.version)}</b> ? ${esc(item.title)} ? ${item.mandatory ? 'Mandatory' : 'Advisory'}</p>`).join('') || '<p>No enterprise standards pinned.</p>'}
+            ${canManage && !project.importedHistory ? '<button class="btn" id="pinEnterpriseStandard">Pin Standard Version</button>' : ''}</div>
+        ${renderConnectors(project, canManage)}
+        ${canManage ? `<div class="panel"><h2>Framework files</h2>
+            <p>Refresh generated IDE instructions, agent definitions, and skills from the running framework. Existing files are backed up first.</p>
+            <button class="btn" onclick="refreshProjectFramework()">Update Framework Files</button></div>
+            ${project.externalWorkspace ? '' : `<div class="panel"><h2>Demo reset</h2>
+                <button class="btn" onclick="resetProject()">Reset Project</button></div>`}
+            <div class="panel"><h2>${project.externalWorkspace ? 'Registration' : 'Danger Zone'}</h2>
+            <p>${project.externalWorkspace ? 'Remove this registration and keep the workspace files.' : 'Delete the Control Tower registration and local project workspace.'}</p>
+            <button class="btn danger" onclick="deleteProject()">${project.externalWorkspace ? 'Remove from Control Tower' : 'Delete Project'}</button></div>` : ''}`;
+    $('pinEnterpriseStandard')?.addEventListener('click', () => showEnterpriseCatalog(project.projectId));
+    $('openDesignContext').addEventListener('click', () => openDesignContext(project.projectId, canManage && !project.importedHistory));
+}
+
+async function reviewImportedProject() {
+    if (!confirm('Resume from the saved lifecycle? Eligible approvals will be carried forward and exceptions will be queued for administrator review.')) return;
+    try {
+        await api('/api/projects/review-import', {
+            method: 'POST', body: JSON.stringify({project: PID})
+        });
+        await refreshAll();
+        go('approvals');
+    } catch (error) { alert(error.message); }
+}
+
+async function refreshProjectFramework() {
+    if (!confirm('Refresh generated framework files? Existing copies will be backed up.')) return;
+    try {
+        const result = await api('/api/projects/update-framework', {
+            method: 'POST', body: JSON.stringify({project: PID})
+        });
+        await refreshAll();
+        alert(`Framework files updated to ${result.frameworkVersion}. Backup: ${result.backup}`);
+    } catch (error) { alert(error.message); }
+}
+
+async function resetProject(){if(confirm('Reset this project and remove generated progress?')){try{await api('/api/reset-project',{method:'POST',body:JSON.stringify({project:PID})});await refreshAll()}catch(e){alert(e.message)}}}
+async function deleteProject(){let p=PS.find(x=>x.projectId===PID);let n=prompt(`Type project name to ${p.externalWorkspace ? 'remove from Control Tower' : 'delete'}:\n${p.name}`);if(n!==p.name)return alert('Name did not match.');try{await api('/api/projects/'+PID,{method:'DELETE'});PID='';await refreshAll()}catch(e){alert(e.message)}}
+async function loadAudit(){try{let x=await api('/api/audit');$('auditRows').innerHTML=x.map(a=>`<tr><td>${esc(a.timestamp)}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.project)}</td><td>${esc(a.detail)}</td></tr>`).join('')||'<tr><td colspan="5">No audit events.</td></tr>'}catch{}}
+function showDecisionUpload() {
+    const scope = $('decisionProject').value;
+    const pid = scope && scope !== '*' ? scope : PID;
+    if (!pid) { alert('Select a project first.'); return; }
+    const actor = US?.users?.find(user => user.id === U?.id);
+    const roles = [...(actor?.globalRoles || []), ...(actor?.memberships?.[pid] || [])];
+    const kinds = [['ADR','architect'],['PDR','product-owner']]
+        .filter(([,role]) => roles.includes('platform-admin') || roles.includes(role));
+    if (!kinds.length) { alert('An Architect or Product Owner is required for this project.'); return; }
+    modal(`<h2>Add Proposed Decision</h2><p>${esc(projectName(pid))} ? Owner ${esc(actor.name)}</p>
+        <form id="decisionUploadForm">
+            <div class="field"><label for="uploadDecisionKind">Type</label><select id="uploadDecisionKind">
+                ${kinds.map(([kind]) => `<option>${kind}</option>`).join('')}</select></div>
+            <div class="field"><label for="uploadDecisionTitle">Title</label><input id="uploadDecisionTitle" required maxlength="200"></div>
+            <div class="field"><label for="uploadDecisionDocument">Markdown file (optional)</label>
+                <input type="file" id="uploadDecisionDocument" accept=".md,.markdown,.txt"></div>
+            <div class="field"><label for="uploadDecisionText">Markdown content</label>
+                <textarea id="uploadDecisionText" rows="9" maxlength="48000" required></textarea></div>
+            <div class="row"><button class="btn primary" type="submit">Save Proposed Decision</button>
+                <button class="btn" type="button" onclick="closeModal()">Cancel</button></div>
+        </form>`);
+    $('uploadDecisionDocument').addEventListener('change', async event => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const input = $('uploadDecisionText');
+        try {
+            if (file.size > 192000) throw Error('Choose a Markdown document up to 48,000 characters.');
+            const content = await file.text();
+            if (content.length > 48000) throw Error('Choose a Markdown document up to 48,000 characters.');
+            if (input.isConnected) input.value = content;
+        } catch (error) { alert(error.message); }
+    });
+    $('decisionUploadForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = event.submitter;
+        button.disabled = true;
+        try {
+            await api('/api/decisions', {method:'POST',body:JSON.stringify({
+                project:pid,type:$('uploadDecisionKind').value,title:$('uploadDecisionTitle').value,
+                content:$('uploadDecisionText').value
+            })});
+            closeModal();
+            $('decisionStatus').value = '';
+            $('decisionType').value = '';
+            await loadDecisions();
+        } catch (error) { alert(error.message); }
+        finally { button.disabled = false; }
+    });
+}
+
+const reviewActionLabels = {approve:'Approved', reject:'Rejected', changes:'Changes requested',
+    comment:'Comment', exempt:'Exempted', confirm:'Confirmed'};
+
+function reviewNotes(rows) {
+    return rows.length ? '<ol>' + rows.slice().reverse().map(row => `<li>
+        <b>${esc(reviewActionLabels[row.action] || row.action)}</b> ? ${esc(row.actorName)} ? ${esc(row.timestamp)}
+        ${row.role ? '<div class="small">' + esc(row.role) + '</div>' : ''}
+        ${row.sha256 ? '<div class="small">Version ' + esc(row.sha256.slice(0, 12)) + '</div>' : ''}
+        ${row.comment ? '<p>' + esc(row.comment) + '</p>' : ''}</li>`).join('') + '</ol>' : '<p>No responses recorded.</p>';
+}
+
+async function openAdrReview(index) {
+    const record = DECISIONS[index];
+    if (!record) return;
+    try {
+        const result = await api('/api/decisions/review?' + new URLSearchParams({project:record.project,path:record.path}));
+        const actions = result.canReview ? [['approve','Approve'],['changes','Request Changes'],['reject','Reject'],['comment','Comment']] : [];
+        if (result.canExempt) actions.push(['exempt','Exempt']);
+        modal(`<h2>${esc(record.id)} ? ${esc(record.title)}</h2>
+            <p>Current fingerprint <code>${esc(result.document.sha256)}</code></p>
+            ${documentPreviews([result.document],record.project)}
+            <h3>Individual review history</h3>${reviewNotes(result.history)}
+            ${actions.length ? `<form id="adrReviewForm"><div class="field"><label for="adrComment">Comment or exemption rationale</label>
+                <textarea id="adrComment" maxlength="3000"></textarea></div><div class="row">
+                ${actions.map(([action,label]) => `<button class="btn" type="submit" value="${action}">${label}</button>`).join('')}
+                </div></form>` : ''}`, true);
+        $('adrReviewForm')?.addEventListener('submit', async event => {
+            event.preventDefault();
+            const button = event.submitter;
+            button.disabled = true;
+            try {
+                await api('/api/decisions/review', {method:'POST',body:JSON.stringify({
+                    project:record.project,path:record.path,action:button.value,
+                    sha256:result.document.sha256,comment:$('adrComment').value
+                })});
+                closeModal();
+                await loadDecisions();
+            } catch (error) { alert(error.message); }
+            finally { button.disabled = false; }
+        });
+    } catch (error) { alert(error.message); }
+}
+
+function renderPlanningHolds(holds) {
+    if (!holds.length) return '';
+    return `<h3>Planning Holds</h3>${holds.map((hold, index) => `<details class="stage-document">
+        <summary>${esc(hold.title)} ? ${esc(hold.status)} ? ${esc(hold.owner)}</summary>
+        <p>${esc(hold.description)}</p>${reviewNotes(hold.responses)}
+        <button class="btn" data-hold-index="${index}">Respond</button>
+        </details>`).join('')}`;
+}
+
+function openHoldResponse(project, hold) {
+    const user = US?.users?.find(item => item.id === U?.id);
+    const roles = [...(user?.globalRoles || []), ...(user?.memberships?.[project] || [])];
+    const available = hold.roles.filter(role => roles.includes(role) || roles.includes('platform-admin'));
+    if (!available.length) {
+        alert('A designated hold owner must respond.');
+        return;
+    }
+    modal(`<h2>${esc(hold.title)}</h2><p>${esc(hold.description)}</p>
+        <form id="holdResponseForm">
+            <div class="field"><label for="holdRole">Respond as</label><select id="holdRole">
+                ${available.map(role => `<option value="${esc(role)}">${esc(statusLabel(role))}</option>`).join('')}</select></div>
+            <div class="field"><label for="holdNote">Resolution, change request or comment</label><textarea id="holdNote" required maxlength="3000"></textarea></div>
+            <div class="row"><button class="btn" value="confirm">Confirm</button><button class="btn" value="changes">Request Changes</button>
+                <button class="btn" value="comment">Comment</button><button class="btn" type="button" onclick="closeModal()">Cancel</button></div>
+        </form>`);
+    $('holdResponseForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = event.submitter;
+        button.disabled = true;
+        try {
+            await api('/api/planning/holds', {method:'POST',body:JSON.stringify({
+                project,hold:hold.id,role:$('holdRole').value,action:button.value,comment:$('holdNote').value
+            })});
+            if (PID === project) await viewStageDocuments('delivery-planning');
+            else closeModal();
+        } catch (error) { alert(error.message); }
+        finally { button.disabled = false; }
+    });
+}
+
+function renderDecisions() {
+    const statuses = [...new Set(DECISIONS.map(record => record.status).filter(Boolean))].sort();
+    const matches = recordFilter('decision', statuses);
+    const type = $('decisionType').value;
+    const rows = DECISIONS.map((record, index) => ({record, index})).filter(({record}) => matches(record) && (!type || type === record.type));
+    $('dr').innerHTML = rows.map(({record,index}) => `<tr><td>${esc(projectName(record.project))}</td><td>${esc(record.type)}</td>
+        <td>${esc(record.id)}</td><td>${esc(record.title)}<div class="small">${esc(record.path)}</div></td><td>${esc(record.owner)}${record.ownerType ? `<div class="small">${esc(statusLabel(record.ownerType))}</div>` : ''}</td>
+        <td>${esc(statusLabel(record.status || 'unknown'))}
+        ${record.type === 'ADR' && record.adrReview !== undefined ? `<div class="small">${record.adrReview
+            ? esc(reviewActionLabels[record.adrReview.action] + ' ? ' + record.adrReview.actorName) : 'Individual review pending'}</div>
+            <button class="btn" onclick="openAdrReview(${index})">Review ADR</button>` : ''}</td></tr>`).join('') ||
+        '<tr><td colspan="6">No decisions match these filters.</td></tr>';
+}
+
+async function loadDecisions() {
+    const actor = U;
+    try {
+        const rows = await api('/api/decisions');
+        if (actor !== U) return;
+        DECISIONS = rows;
+        renderDecisions();
+    } catch (error) {
+        if (actor === U) $('dr').textContent = error.message;
+    }
+}
+const foundations = ['business-domain','architecture','engineering','delivery','agent-governance','knowledge'];
+
+async function showEnterpriseCatalog(project) {
+    try {
+        const catalog = await api('/api/enterprise-standards');
+        const admin = (U?.globalRoles || []).includes('platform-admin');
+        modal(`<h2>${project ? 'Pin Standard Version' : 'Enterprise Foundations'}</h2>
+            ${project ? '<p>Project ' + esc(projectName(project)) + '</p>' : ''}
+            ${!project && admin ? '<button class="btn primary" onclick="showStandardPublisher()">Publish Standard</button>' : ''}
+            ${catalog.map((standard,index) => `<details class="stage-document">
+                <summary>${esc(standard.id)}@${esc(standard.version)} ? ${esc(standard.title)}</summary>
+                <p>${esc(statusLabel(standard.category))} ? ${standard.mandatory ? 'Mandatory' : 'Advisory'} ? Owner ${esc(standard.owner)}</p>
+                ${standard.stages.length ? '<p>' + esc(standard.stages.map(stageName).join(', ')) + '</p>' : ''}
+                <div class="markdown-body">${markdownPreview(standard.content)}</div>
+                ${project ? `<button class="btn" data-pin-standard="${index}">Pin This Version</button>` : ''}
+            </details>`).join('') || '<p>No standards published yet.</p>'}`, true);
+        for (const button of $('modalbox').querySelectorAll('[data-pin-standard]')) {
+            button.onclick = async () => {
+                const standard = catalog[Number(button.dataset.pinStandard)];
+                if (!confirm('Pin ' + standard.id + '@' + standard.version + ' for ' + projectName(project) + '?')) return;
+                button.disabled = true;
+                try {
+                    await api('/api/projects/enterprise-standards', {method:'POST',body:JSON.stringify({
+                        project,id:standard.id,version:standard.version
+                    })});
+                    closeModal();
+                    await refreshAll();
+                } catch (error) { alert(error.message); }
+                finally { button.disabled = false; }
+            };
+        }
+    } catch (error) { alert(error.message); }
+}
+
+function showStandardPublisher() {
+    const stages = (LC?.stages || []).map(stage => `<option value="${esc(stage.id)}">${esc(stage.name)}</option>`).join('');
+    modal(`<h2>Publish Enterprise Standard</h2>
+        <form id="standardPublishForm">
+            <div class="field"><label for="standardId">Stable ID</label><input id="standardId" placeholder="ARCH-001" required maxlength="40"></div>
+            <div class="field"><label for="standardVersion">Version</label><input id="standardVersion" placeholder="1.0" required maxlength="40"></div>
+            <div class="field"><label for="standardTitle">Title</label><input id="standardTitle" required maxlength="160"></div>
+            <div class="field"><label for="standardOwner">Owner</label><input id="standardOwner" required maxlength="120"></div>
+            <div class="field"><label for="standardCategory">Foundation</label><select id="standardCategory">${foundations.map(category =>
+                `<option value="${category}">${esc(statusLabel(category))}</option>`).join('')}</select></div>
+            <label><input id="standardMandatory" type="checkbox"> Require evidence at selected stages</label>
+            <div class="field"><label for="standardStages">Applicable stages (select one or more for mandatory evidence)</label>
+                <select id="standardStages" multiple size="6">${stages}</select></div>
+            <div class="field"><label for="standardContent">Markdown standard and evidence expectations</label>
+                <textarea id="standardContent" rows="10" required maxlength="40000"></textarea></div>
+            <button class="btn primary" type="submit">Publish Version</button>
+        </form>`, true);
+    $('standardPublishForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const button = event.submitter;
+        button.disabled = true;
+        try {
+            await api('/api/enterprise-standards', {method:'POST',body:JSON.stringify({
+                id:$('standardId').value,version:$('standardVersion').value,title:$('standardTitle').value,
+                owner:$('standardOwner').value,category:$('standardCategory').value,
+                mandatory:$('standardMandatory').checked,content:$('standardContent').value,
+                stages:Array.from($('standardStages').selectedOptions, option => option.value)
+            })});
+            await showEnterpriseCatalog();
+        } catch (error) { alert(error.message); }
+        finally { button.disabled = false; }
+    });
+}
+
+let frameworkPolicies = [];
+
+async function loadFrameworkPolicies() {
+    try {
+        frameworkPolicies = await api('/api/framework-policies');
+        const categories = [...new Set(frameworkPolicies.map(item => item.category))].sort();
+        setFilterOptions('policyCategory', [['','All categories'], ...categories.map(category => [category,statusLabel(category)])], '');
+        renderFrameworkPolicies();
+    } catch (error) { $('frameworkPolicies').textContent = error.message; }
+}
+
+function renderFrameworkPolicies() {
+    const category = $('policyCategory').value;
+    const rows = frameworkPolicies.map((policy,index) => ({policy,index}))
+        .filter(({policy}) => !category || policy.category === category);
+    $('frameworkPolicies').innerHTML = rows.map(({policy,index}) => `<tr>
+        <td>${esc(policy.name)}<div class="small">${esc(policy.id)}</div></td>
+        <td>${esc(statusLabel(policy.category))}</td><td><code>${esc(policy.file)}</code></td>
+        <td><button class="btn" onclick="viewFrameworkPolicy(frameworkPolicies[${index}].id)">Read</button></td></tr>`).join('') ||
+        '<tr><td colspan="4">No policies available in this category.</td></tr>';
+}
+
+async function viewFrameworkPolicy(id) {
+    try {
+        const policy = await api('/api/framework-policies?id=' + encodeURIComponent(id));
+        const content = policy.file.endsWith('.md') ? markdownPreview(policy.content) : '<pre>' + esc(policy.content) + '</pre>';
+        modal(`<h2>${esc(policy.name)}</h2><p><code>${esc(policy.file)}</code></p>
+            <div class="markdown-body">${content}</div>`, true);
+    } catch (error) { alert(error.message); }
+}
+
+function renderRegistry(){$('regCards').innerHTML=(REG?.agents||[]).map(a=>`<div class="card"><b>${esc(a.name)}</b><p>${esc(a.stage)}</p><div class="small">${esc((a.capabilities||[]).slice(0,2).join(' · '))}</div></div>`).join('');$('skillCards').innerHTML=(REG?.skills||[]).map(skill=>`<div class="card"><b>${esc(skill.name)}</b><p>${esc(skill.description)}</p></div>`).join('')}
+function modal(html, documentViewer = false) {
+    const box = $('modalbox');
+    box.classList.toggle('document-viewer', documentViewer);
+    box.classList.remove('maximized');
+    box.style.removeProperty('width');
+    box.style.removeProperty('height');
+    const controls = documentViewer ? `<div class="document-viewer-controls">
+        <button class="btn" id="resizeDocumentViewer" type="button" onclick="toggleDocumentViewerSize()">Maximize</button>
+        <button class="btn" type="button" onclick="closeModal()">Close</button>
+    </div>` : '';
+    box.innerHTML = controls + html;
+    box.scrollTop = 0;
+    $('modal').classList.remove('hidden');
+    for (const image of box.querySelectorAll('[data-diagram-url]')) loadDiagramPreview(image, U.id);
+}
+
+function toggleDocumentViewerSize() {
+    const maximized = $('modalbox').classList.toggle('maximized');
+    $('resizeDocumentViewer').textContent = maximized ? 'Restore size' : 'Maximize';
+}
+
+function closeModal(){$('modal').classList.add('hidden')}
+boot();setInterval(()=>{if(U)refreshAll().catch(()=>{})},5000)
+</script></body></html>

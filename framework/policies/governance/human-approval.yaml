@@ -1,0 +1,9 @@
+id: GOV-APR-001
+name: Human Approval Policy
+version: 1.0
+rules:
+  agentSelfApprovalPermitted: false
+  approvalDecisionRecordedAsEvidence: true
+  notificationDoesNotEqualApproval: true
+failure:
+  progression: BLOCKED

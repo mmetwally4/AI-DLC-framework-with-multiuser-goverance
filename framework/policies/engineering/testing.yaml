@@ -1,0 +1,10 @@
+id: ENG-TEST-001
+name: Testing Policy
+version: 1.0
+rules:
+  unitComponentTestsRequired: true
+  integrationContractTestsWhenApplicable: true
+  failedMandatoryTestBlocks: true
+  weakenTestToObtainPassPermitted: false
+failure:
+  progression: BLOCKED

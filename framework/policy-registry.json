@@ -1,0 +1,143 @@
+{
+  "version": "0.6.0",
+  "policies": [
+    {
+      "id": "ARCH-GOV-001",
+      "name": "Architecture Governance",
+      "category": "architecture",
+      "file": "framework/policies/architecture/architecture-governance.yaml"
+    },
+    {
+      "id": "ENG-QUALITY-001",
+      "name": "Code Quality Gate",
+      "category": "engineering",
+      "file": "framework/policies/engineering/code-quality.yaml"
+    },
+    {
+      "id": "ENG-REVIEW-001",
+      "name": "Code Review Policy",
+      "category": "engineering",
+      "file": "framework/policies/engineering/code-review.yaml"
+    },
+    {
+      "id": "ENG-TEST-001",
+      "name": "Testing Policy",
+      "category": "engineering",
+      "file": "framework/policies/engineering/testing.yaml"
+    },
+    {
+      "id": "SEC-SAST-001",
+      "name": "SAST Policy",
+      "category": "security",
+      "file": "framework/policies/security/sast.yaml"
+    },
+    {
+      "id": "SEC-SCA-001",
+      "name": "Dependency Security Policy",
+      "category": "security",
+      "file": "framework/policies/security/dependency-security.yaml"
+    },
+    {
+      "id": "SEC-SECRET-001",
+      "name": "Secret Detection Policy",
+      "category": "security",
+      "file": "framework/policies/security/secrets.yaml"
+    },
+    {
+      "id": "SEC-IAC-001",
+      "name": "IaC Security Policy",
+      "category": "security",
+      "file": "framework/policies/security/iac-security.yaml"
+    },
+    {
+      "id": "SEC-ART-001",
+      "name": "Artifact and Container Security Policy",
+      "category": "security",
+      "file": "framework/policies/security/artifact-security.yaml"
+    },
+    {
+      "id": "SEC-DAST-001",
+      "name": "DAST Policy",
+      "category": "security",
+      "file": "framework/policies/security/dast.yaml"
+    },
+    {
+      "id": "DEL-BUILD-001",
+      "name": "Build Policy",
+      "category": "delivery",
+      "file": "framework/policies/delivery/build.yaml"
+    },
+    {
+      "id": "DEL-RETRY-001",
+      "name": "CI/CD Retry and Remediation Policy",
+      "category": "delivery",
+      "file": "framework/policies/delivery/retry-remediation.yaml"
+    },
+    {
+      "id": "DEL-DEPLOY-001",
+      "name": "Deployment Policy",
+      "category": "delivery",
+      "file": "framework/policies/delivery/deployment.yaml"
+    },
+    {
+      "id": "DEL-ROLLBACK-001",
+      "name": "Production Rollback Policy",
+      "category": "delivery",
+      "file": "framework/policies/delivery/rollback.yaml"
+    },
+    {
+      "id": "DEL-RELEASE-001",
+      "name": "Release Policy",
+      "category": "delivery",
+      "file": "framework/policies/delivery/release.yaml"
+    },
+    {
+      "id": "QLT-GATE-001",
+      "name": "Consolidated Quality Gate",
+      "category": "quality",
+      "file": "framework/policies/quality/quality-gate.yaml"
+    },
+    {
+      "id": "QLT-PERF-001",
+      "name": "Performance Validation Policy",
+      "category": "quality",
+      "file": "framework/policies/quality/performance.yaml"
+    },
+    {
+      "id": "QLT-EVID-001",
+      "name": "Evidence Freshness Policy",
+      "category": "quality",
+      "file": "framework/policies/quality/evidence-freshness.yaml"
+    },
+    {
+      "id": "GOV-APR-001",
+      "name": "Human Approval Policy",
+      "category": "governance",
+      "file": "framework/policies/governance/human-approval.yaml"
+    },
+    {
+      "id": "GOV-SOD-001",
+      "name": "Separation of Duties",
+      "category": "governance",
+      "file": "framework/policies/governance/separation-of-duties.yaml"
+    },
+    {
+      "id": "GOV-TRACE-001",
+      "name": "Traceability Policy",
+      "category": "governance",
+      "file": "framework/policies/governance/traceability.yaml"
+    },
+    {
+      "id": "GOV-EXC-001",
+      "name": "Exception and Waiver Policy",
+      "category": "governance",
+      "file": "framework/policies/governance/exception-waiver.yaml"
+    },
+    {
+      "id": "OPS-HANDOFF-001",
+      "name": "Post-Deployment Validation and Operations Handoff",
+      "category": "operations-handoff",
+      "file": "framework/policies/operations-handoff/post-deployment-validation.yaml"
+    }
+  ]
+}

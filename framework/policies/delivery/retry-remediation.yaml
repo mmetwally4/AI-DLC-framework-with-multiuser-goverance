@@ -1,0 +1,11 @@
+id: DEL-RETRY-001
+name: CI/CD Retry and Remediation Policy
+version: 1.0
+rules:
+  maxAutomatedAttempts: 3
+  unchangedFailureMaxAttempts: 2
+  thresholdModificationPermitted: false
+  testRemovalToObtainPassPermitted: false
+  silentSecuritySuppressionPermitted: false
+failure:
+  progression: BLOCKED

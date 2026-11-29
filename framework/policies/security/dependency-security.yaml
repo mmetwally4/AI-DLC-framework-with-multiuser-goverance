@@ -1,0 +1,8 @@
+id: SEC-SCA-001
+name: Dependency Security Policy
+version: 1.0
+rules:
+  criticalKnownVulnerabilitiesMaximum: 0
+  exceptionRequiresApprovedWaiver: true
+failure:
+  progression: BLOCKED

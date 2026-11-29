@@ -1,0 +1,10 @@
+id: DEL-RELEASE-001
+name: Release Policy
+version: 1.0
+rules:
+  qualityGatePassRequired: true
+  securityGatePassRequired: true
+  humanApprovalsRequired: true
+  releaseManifestRequired: true
+failure:
+  progression: BLOCKED

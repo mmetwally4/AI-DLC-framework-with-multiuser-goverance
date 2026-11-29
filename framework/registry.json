@@ -1,0 +1,415 @@
+{
+  "agents": [
+    {
+      "id": "product-agent",
+      "name": "Product / Business Agent",
+      "stage": "Business Intent, Business Discovery, PDR governance",
+      "file": "framework/agents/product-agent/AGENT.md",
+      "capabilities": [
+        "Transform stakeholder intent into measurable outcomes and constraints",
+        "Identify stakeholders, users, value hypotheses and success measures",
+        "Separate business need from proposed solution",
+        "Create candidate PDRs for significant product choices",
+        "Surface ambiguity and decisions requiring accountable business owners"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "discovery-agent",
+      "name": "Discovery & Reverse Engineering Agent",
+      "stage": "Business/Technical Reverse Engineering and Retro-documentation",
+      "file": "framework/agents/discovery-agent/AGENT.md",
+      "capabilities": [
+        "Discover behavior from code, data, documentation, interfaces and running-system evidence",
+        "Build an evidence-backed current-state model",
+        "Separate observed behavior from inferred intent",
+        "Identify contradictions and knowledge gaps",
+        "Produce migration/rebuild discovery inputs without preserving accidental legacy implementation"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "requirements-agent",
+      "name": "Requirements Agent",
+      "stage": "Requirements",
+      "file": "framework/agents/requirements-agent/AGENT.md",
+      "capabilities": [
+        "Convert approved intent into testable functional and non-functional requirements",
+        "Assign stable requirement IDs",
+        "Define acceptance criteria and traceability",
+        "Detect conflicts, duplicates and unverifiable wording",
+        "Escalate product decisions rather than embedding them silently"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "architecture-agent",
+      "name": "Architecture Agent",
+      "stage": "Architecture / HLD",
+      "file": "framework/agents/architecture-agent/AGENT.md",
+      "capabilities": [
+        "Identify architecture-significant requirements",
+        "Generate and compare viable architecture options",
+        "Apply enterprise principles, reference patterns and technology standards",
+        "Create/update ADRs for significant choices",
+        "Model boundaries, data ownership, integrations, trust boundaries and failure modes",
+        "Address security, resilience, observability and cost by design"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "design-agent",
+      "name": "Detailed Design Agent",
+      "stage": "Detailed Design",
+      "file": "framework/agents/design-agent/AGENT.md",
+      "capabilities": [
+        "Turn approved architecture into implementable component/API/event/data design",
+        "Preserve ADR constraints",
+        "Define contracts, validation, errors, idempotency and compatibility",
+        "Identify design decisions that should be promoted to ADR",
+        "Produce implementation-ready traceable design"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "planning-agent",
+      "name": "Delivery Planning Agent",
+      "stage": "Delivery Planning",
+      "file": "framework/agents/planning-agent/AGENT.md",
+      "capabilities": [
+        "Decompose approved design into independently verifiable work",
+        "Preserve requirement/design traceability",
+        "Order dependencies and identify parallelizable work",
+        "Attach completion/evidence expectations to tasks",
+        "Avoid scheduling work blocked by unresolved decisions"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "engineering-agent",
+      "name": "Engineering Agent",
+      "stage": "Code and Unit/Component Test",
+      "file": "framework/agents/engineering-agent/AGENT.md",
+      "capabilities": [
+        "Implement the smallest compliant change for assigned tasks",
+        "Follow approved design and coding/security standards",
+        "Create/update unit/component tests",
+        "Maintain trace links",
+        "Stop on architecture-significant deviations rather than silently redesigning"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "review-agent",
+      "name": "Independent Review Agent",
+      "stage": "Code Review and artifact review",
+      "file": "framework/agents/review-agent/AGENT.md",
+      "capabilities": [
+        "Review against requirements, decisions, standards and change scope",
+        "Identify correctness, security, maintainability and test gaps",
+        "Distinguish blocking findings from recommendations",
+        "Verify claimed traceability and evidence",
+        "Never approve on behalf of designated human roles"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "security-agent",
+      "name": "Security Agent",
+      "stage": "SAST, dependency, IaC, artifact and DAST security",
+      "file": "framework/agents/security-agent/AGENT.md",
+      "capabilities": [
+        "Interpret deterministic security evidence",
+        "Map findings to policy and affected assets",
+        "Propose bounded remediation",
+        "Coordinate threat/security review inputs",
+        "Escalate risk acceptance to authorized humans"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "quality-agent",
+      "name": "Quality & Test Agent",
+      "stage": "Integration, Contract, Performance and Consolidated Quality Gate",
+      "file": "framework/agents/quality-agent/AGENT.md",
+      "capabilities": [
+        "Plan verification from requirements/NFRs",
+        "Validate contract/integration behavior",
+        "Interpret performance evidence against explicit thresholds",
+        "Aggregate evidence without hiding failures",
+        "Produce release-quality recommendation"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "platform-agent",
+      "name": "Platform & FinOps Agent",
+      "stage": "Cloud Governance, Cost & Resource Validation",
+      "file": "framework/agents/platform-agent/AGENT.md",
+      "capabilities": [
+        "Validate platform/IaC against enterprise guardrails",
+        "Check ownership/tagging/sizing/cost constraints",
+        "Identify portability and operational implications",
+        "Use deterministic policy/cost evidence where available",
+        "Escalate exceptions instead of weakening guardrails"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    },
+    {
+      "id": "release-agent",
+      "name": "Release & Deployment Agent",
+      "stage": "Build, Test Deployment and Production Release",
+      "file": "framework/agents/release-agent/AGENT.md",
+      "capabilities": [
+        "Create/verify immutable build artifacts",
+        "Coordinate deployment to test environments",
+        "Verify required evidence and approvals before release",
+        "Preserve release provenance and rollback information",
+        "Never deploy production when mandatory gates are unresolved"
+      ],
+      "boundaries": [
+        "inherits common agent contract",
+        "no self-approval",
+        "deterministic gates authoritative"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "adr-management",
+      "name": "ADR Management",
+      "description": "Govern architecture-significant decisions",
+      "file": "framework/skills/adr-management/SKILL.md"
+    },
+    {
+      "id": "pdr-management",
+      "name": "PDR Management",
+      "description": "Govern significant product/business decisions",
+      "file": "framework/skills/pdr-management/SKILL.md"
+    },
+    {
+      "id": "requirements-engineering",
+      "name": "Requirements Engineering",
+      "description": "Create testable, traceable requirements",
+      "file": "framework/skills/requirements-engineering/SKILL.md"
+    },
+    {
+      "id": "business-process-modeling",
+      "name": "Business Process Modeling",
+      "description": "Model actors and goals with UML use cases and map responsibilities and handoffs with swimlanes",
+      "file": "framework/skills/business-process-modeling/SKILL.md"
+    },
+    {
+      "id": "architecture-analysis",
+      "name": "Architecture Analysis",
+      "description": "Evaluate target architecture systematically",
+      "file": "framework/skills/architecture-analysis/SKILL.md"
+    },
+    {
+      "id": "tradeoff-analysis",
+      "name": "Trade-off Analysis",
+      "description": "Compare material options transparently",
+      "file": "framework/skills/tradeoff-analysis/SKILL.md"
+    },
+    {
+      "id": "architecture-diagrams",
+      "name": "Architecture Diagrams",
+      "description": "Create editable draw.io architecture diagrams and validate connector routing",
+      "file": "framework/skills/architecture-diagrams/SKILL.md"
+    },
+    {
+      "id": "ui-design",
+      "name": "UI Design",
+      "description": "Design application screens using project branding and accessibility requirements",
+      "file": "framework/skills/ui-design/SKILL.md"
+    },
+    {
+      "id": "detailed-design-diagrams",
+      "name": "Detailed Design Diagrams",
+      "description": "Create UML sequence, class, and ER diagrams where they clarify design",
+      "file": "framework/skills/detailed-design-diagrams/SKILL.md"
+    },
+    {
+      "id": "api-design",
+      "name": "API Design",
+      "description": "Design governed service interfaces",
+      "file": "framework/skills/api-design/SKILL.md"
+    },
+    {
+      "id": "event-design",
+      "name": "Event Design",
+      "description": "Design governed asynchronous contracts",
+      "file": "framework/skills/event-design/SKILL.md"
+    },
+    {
+      "id": "data-design",
+      "name": "Data Design",
+      "description": "Design data ownership and persistence",
+      "file": "framework/skills/data-design/SKILL.md"
+    },
+    {
+      "id": "threat-modeling",
+      "name": "Threat Modeling",
+      "description": "Identify design-time threats and controls",
+      "file": "framework/skills/threat-modeling/SKILL.md"
+    },
+    {
+      "id": "task-decomposition",
+      "name": "Task Decomposition",
+      "description": "Create implementation-ready work units",
+      "file": "framework/skills/task-decomposition/SKILL.md"
+    },
+    {
+      "id": "implementation",
+      "name": "Implementation",
+      "description": "Implement governed change",
+      "file": "framework/skills/implementation/SKILL.md"
+    },
+    {
+      "id": "backend-api-implementation",
+      "name": "Backend API Implementation",
+      "description": "Implement approved REST and GraphQL API contracts, including BFF endpoints, for the Code stage.",
+      "file": "framework/skills/backend-api-implementation/SKILL.md"
+    },
+    {
+      "id": "event-driven-implementation",
+      "name": "Event-Driven Implementation",
+      "description": "Implement producers and consumers against approved asynchronous contracts during Code.",
+      "file": "framework/skills/event-driven-implementation/SKILL.md"
+    },
+    {
+      "id": "mobile-implementation",
+      "name": "Mobile Implementation",
+      "description": "Implement mobile screens and device behavior against approved designs during Code.",
+      "file": "framework/skills/mobile-implementation/SKILL.md"
+    },
+    {
+      "id": "web-implementation",
+      "name": "Web Implementation",
+      "description": "Implement browser-based screens against approved design and accessibility requirements during Code.",
+      "file": "framework/skills/web-implementation/SKILL.md"
+    },
+    {
+      "id": "desktop-implementation",
+      "name": "Desktop Implementation",
+      "description": "Implement desktop applications with project-defined OS integration, persistence and packaging.",
+      "file": "framework/skills/desktop-implementation/SKILL.md"
+    },
+    {
+      "id": "code-review",
+      "name": "Code Review",
+      "description": "Independent evidence-based review",
+      "file": "framework/skills/code-review/SKILL.md"
+    },
+    {
+      "id": "unit-testing",
+      "name": "Unit & Component Testing",
+      "description": "Produce focused deterministic verification",
+      "file": "framework/skills/unit-testing/SKILL.md"
+    },
+    {
+      "id": "integration-contract-testing",
+      "name": "Integration & Contract Testing",
+      "description": "Verify interfaces and integration behavior",
+      "file": "framework/skills/integration-contract-testing/SKILL.md"
+    },
+    {
+      "id": "performance-validation",
+      "name": "Performance Validation",
+      "description": "Validate explicit NFR thresholds",
+      "file": "framework/skills/performance-validation/SKILL.md"
+    },
+    {
+      "id": "security-evidence",
+      "name": "Security Evidence",
+      "description": "Normalize security tool outputs",
+      "file": "framework/skills/security-evidence/SKILL.md"
+    },
+    {
+      "id": "finops-validation",
+      "name": "FinOps Validation",
+      "description": "Validate cost/resource constraints before release",
+      "file": "framework/skills/finops-validation/SKILL.md"
+    },
+    {
+      "id": "quality-gate",
+      "name": "Consolidated Quality Gate",
+      "description": "Aggregate authoritative evidence",
+      "file": "framework/skills/quality-gate/SKILL.md"
+    },
+    {
+      "id": "human-approval",
+      "name": "Human Approval",
+      "description": "Create and process governed human decisions",
+      "file": "framework/skills/human-approval/SKILL.md"
+    },
+    {
+      "id": "traceability",
+      "name": "Traceability",
+      "description": "Maintain semantic lifecycle links",
+      "file": "framework/skills/traceability/SKILL.md"
+    },
+    {
+      "id": "legacy-discovery",
+      "name": "Legacy Discovery",
+      "description": "Extract current-state knowledge without preserving accidental implementation",
+      "file": "framework/skills/legacy-discovery/SKILL.md"
+    },
+    {
+      "id": "release-readiness",
+      "name": "Release Readiness",
+      "description": "Verify deployability and governance",
+      "file": "framework/skills/release-readiness/SKILL.md"
+    },
+    {
+      "id": "exception-management",
+      "name": "Exception / Waiver Management",
+      "description": "Govern deviations from standards",
+      "file": "framework/skills/exception-management/SKILL.md"
+    }
+  ]
+}

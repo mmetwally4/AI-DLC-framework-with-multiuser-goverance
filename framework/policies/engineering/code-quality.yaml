@@ -1,0 +1,12 @@
+id: ENG-QUALITY-001
+name: Code Quality Gate
+version: 1.0
+rules:
+  compilationMustPass: true
+  unitTestsMustPass: true
+  blockerBugs: 0
+  criticalBugs: 0
+  newCodeCoverageMinimumPercent: 80
+  newCodeDuplicationMaximumPercent: 3
+failure:
+  progression: BLOCKED

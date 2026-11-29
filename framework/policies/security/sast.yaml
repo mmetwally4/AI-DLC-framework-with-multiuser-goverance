@@ -1,0 +1,9 @@
+id: SEC-SAST-001
+name: SAST Policy
+version: 1.0
+rules:
+  criticalFindingsMaximum: 0
+  silentSuppressionPermitted: false
+  exceptionRequiresApprovedWaiver: true
+failure:
+  progression: BLOCKED

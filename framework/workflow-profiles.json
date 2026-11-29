@@ -1,0 +1,38 @@
+{
+  "version": "0.8.0",
+  "profiles": [
+    {
+      "id": "auto",
+      "name": "Auto-detect / Recommend",
+      "description": "Orchestrator selects a baseline from project context."
+    },
+    {
+      "id": "greenfield",
+      "name": "Greenfield",
+      "description": "New application; reverse-engineering stages default to N/A when no existing process/system needs discovery.",
+      "defaults": {
+        "business-reverse-engineering": "not-applicable",
+        "technical-reverse-engineering": "not-applicable",
+        "retro-documentation": "not-applicable"
+      }
+    },
+    {
+      "id": "existing-enhancement",
+      "name": "Existing Application / Enhancement",
+      "description": "Enhancement to an existing application; technical discovery is normally applicable.",
+      "defaults": {}
+    },
+    {
+      "id": "modernization-rebuild",
+      "name": "Modernization / Rebuild",
+      "description": "Current-state business and technical discovery precedes target delivery.",
+      "defaults": {}
+    },
+    {
+      "id": "strangler-modernization",
+      "name": "Strangler Modernization",
+      "description": "Incremental replacement with current-state discovery and compatibility boundaries.",
+      "defaults": {}
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+id: DEL-ROLLBACK-001
+name: Production Rollback Policy
+version: 1.0
+rules:
+  rollbackPlanRequired: true
+  previousArtifactOrRecoveryPathRequired: true
+  databaseCompatibilityAssessed: true
+  automaticRollbackMaxAttempts: 1
+failure:
+  progression: BLOCKED

@@ -1,0 +1,9 @@
+id: QLT-PERF-001
+name: Performance Validation Policy
+version: 1.0
+rules:
+  explicitNFRThresholdRequired: true
+  environmentAndWorkloadRecorded: true
+  reduceLoadToObtainPassPermitted: false
+failure:
+  progression: BLOCKED

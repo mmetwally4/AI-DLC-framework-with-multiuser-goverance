@@ -1,0 +1,9 @@
+id: SEC-ART-001
+name: Artifact and Container Security Policy
+version: 1.0
+rules:
+  criticalFindingsMaximum: 0
+  immutableArtifactRequired: true
+  provenanceRequired: true
+failure:
+  progression: BLOCKED

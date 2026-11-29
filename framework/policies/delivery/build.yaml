@@ -1,0 +1,9 @@
+id: DEL-BUILD-001
+name: Build Policy
+version: 1.0
+rules:
+  buildMustPass: true
+  immutableArtifactAfterPromotion: true
+  provenanceRecorded: true
+failure:
+  progression: BLOCKED

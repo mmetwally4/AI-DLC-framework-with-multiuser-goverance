@@ -1,0 +1,28 @@
+{
+  "id": "enterprise-feature",
+  "description": "Enterprise Feature",
+  "stages": [
+    "business-intent",
+    "requirements",
+    "architecture-hld",
+    "detailed-design",
+    "delivery-planning",
+    "code",
+    "unit-component-test",
+    "code-review",
+    "build-artifact",
+    "sast-code-quality",
+    "dependency-vulnerabilities",
+    "iac-cloud-security",
+    "artifact-container-scan",
+    "cloud-governance",
+    "cost-resource-validation",
+    "deploy-test-environment",
+    "integration-contract-test",
+    "performance-test",
+    "dast-pentest",
+    "consolidated-quality-gate",
+    "release-production-deployment"
+  ],
+  "policy": "Stages may be conditionally skipped only with recorded rationale and profile/policy permission; mandatory human gates remain authoritative."
+}

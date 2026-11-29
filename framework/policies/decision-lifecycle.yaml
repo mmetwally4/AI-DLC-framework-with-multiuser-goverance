@@ -1,0 +1,5 @@
+types: [ADR, PDR]
+statuses: [proposed, in-review, approved, rejected, suspended, deprecated, retired, superseded]
+relationships: [supersedes, superseded-by, related-to]
+status_changes_append_semantic_history: true
+git_history_is_technical_history: true
